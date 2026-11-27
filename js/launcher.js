@@ -1,6 +1,6 @@
 // The launcher: one panel that is both the app menu and search. Open it from the dock,
 // with "/" or with Ctrl/Cmd+K. Type to filter projects, apps, links and commands.
-import { items, tileHTML, svg } from "./registry.js?v=51";
+import { items, tileHTML, svg } from "./registry.js?v=52";
 
 const sections = [["projects", "Projects"], ["desk", "On this desktop"], ["tools", "Tools"], ["web", "Across the web"]];
 

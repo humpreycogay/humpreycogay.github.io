@@ -1078,6 +1078,9 @@ body {
   .desktop-heading h1 {
     font-size: clamp(2rem, 13vh, 3rem);
   }
+  #group-projects .shortcut-group-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
   .desktop-loose,
   .desktop-loose .shortcut-group-grid {
     grid-template-columns: repeat(2, 84px);

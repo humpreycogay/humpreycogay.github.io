@@ -1,5 +1,5 @@
 // Builds the desktop icons from the registry and handles rubber-band selection.
-import { items, iconHTML } from "./registry.js?v=51";
+import { items, iconHTML } from "./registry.js?v=52";
 
 export function renderDesktop(desktop) {
   let index = 0;

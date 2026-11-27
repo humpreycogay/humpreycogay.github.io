@@ -2,7 +2,7 @@
 // Windows grow from the icon that opened them, shrink back to the dock, snap to screen edges,
 // glide when thrown, remember where they were, and can be driven from the keyboard.
 // On phones they become full-height sheets that swipe down to close.
-import { store } from "./store.js?v=51";
+import { store } from "./store.js?v=52";
 
 const MOBILE = matchMedia("(max-width: 720px)");
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)");

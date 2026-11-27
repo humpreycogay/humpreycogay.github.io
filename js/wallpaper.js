@@ -6,7 +6,7 @@
 //   brain  - the Wiremesh Neural Brain, drawn thin and faint
 // They take their colours from the theme, do not react to the mouse, cap their frame
 // rate, and stop when the tab is hidden or a window is maximised.
-import { store } from "./store.js?v=51";
+import { store } from "./store.js?v=52";
 
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)");
 const FRAME_MS = 1000 / 30;

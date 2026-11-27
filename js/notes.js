@@ -1,6 +1,6 @@
 // Sticky notes on the desktop. One starter note ships with the site; visitors can add
 // their own, which are saved in their browser only.
-import { store } from "./store.js?v=51";
+import { store } from "./store.js?v=52";
 
 const MOBILE = matchMedia("(max-width: 720px)");
 

@@ -7,6 +7,7 @@ const glyphs = {
   precis: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9.5h8M8 13h5M8 16h3"/>',
   speculo: '<path d="M4 18V6l4.5 5.5L13 6v12"/><path d="M18 7v10m-2.6-2.6L18 17l2.6-2.6"/>',
   numero: '<path d="M6 19v-6M12 19V5M18 19v-9"/>',
+  film: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 5v14M16 5v14M4 9.7h4M4 14.3h4M16 9.7h4M16 14.3h4"/>',
   gallery: '<path d="M3 13c3-8 6 8 9 0s6 8 9 0"/>',
   about: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
   quicklook: '<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>',
@@ -41,6 +42,7 @@ export const items = [
   { id: "speculo", kind: "app", group: "projects", title: "Speculo", hint: "Private text workbench", glyph: "speculo", tile: "#6d4bc3", keywords: "markdown editor tools" },
   { id: "scapesaur", kind: "app", group: "projects", title: "Scapesaur", hint: "Dinosaur runner game", image: "images/scapesaur-icon.png", tile: "#4fb0f5", keywords: "game dino play" },
   { id: "numero", kind: "app", group: "projects", title: "Numero", hint: "Instant dashboards", glyph: "numero", tile: "#2a78d6", keywords: "analytics charts csv excel data" },
+  { id: "photokamo", kind: "app", group: "projects", title: "PhotoKamo", hint: "Film looks for your photos", glyph: "film", tile: "#121210", glyphColor: "#7cf0e4", keywords: "photo editor film camera looks collage" },
   { id: "gallery", kind: "app", group: "projects", title: "Animations", hint: "31 interactive studies", glyph: "gallery", tile: "#134e5e", keywords: "graphics canvas experiments creative coding" },
   { id: "photos", kind: "app", group: "projects", title: "Photos", hint: "Macro and sport", glyph: "photos", tile: "#2f3e46", keywords: "photography insects macro pictures" },
 

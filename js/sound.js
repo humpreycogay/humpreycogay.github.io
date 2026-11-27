@@ -1,5 +1,5 @@
 // Optional interface sounds, off by default. Tones are synthesised, so no audio files load.
-import { store } from "./store.js?v=51";
+import { store } from "./store.js?v=52";
 
 let context;
 let enabled = store.get("sound", false);

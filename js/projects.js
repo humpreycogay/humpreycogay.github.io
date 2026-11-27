@@ -97,7 +97,7 @@ export const projects = {
     accent: "#2a78d6",
     name: "Numero",
     subtitle: "Drop in a CSV, JSON or Excel file and get a dashboard. Your data stays on your device.",
-    screenshot: shot("numero.png?v=51"),
+    screenshot: shot("numero.png?v=52"),
     url: "https://humpreycogay.github.io/numero/",
     action: "Open Numero",
     facts: [["15", "chart types"], ["1M rows", "imported in about 3 seconds"]],
@@ -109,6 +109,24 @@ export const projects = {
       "Exports to PNG, PDF, CSV and Excel"
     ],
     stack: ["React", "TypeScript", "Vite", "Tailwind", "ECharts", "Web Workers", "IndexedDB", "Playwright"]
+  },
+  photokamo: {
+    title: "PhotoKamo: Camera and Film Looks",
+    accent: "#1f8f86",
+    name: "PhotoKamo",
+    subtitle: "A private photo editor in the browser for film looks, adjustments, frames and collages.",
+    screenshot: shot("photokamo.png"),
+    url: "https://humpreycogay.github.io/photokamo/",
+    action: "Open PhotoKamo",
+    facts: [["81", "film looks"], ["17", "basic looks"], ["Up to 9", "photos in a collage"]],
+    problem: "Giving a photo a film look usually means installing an app or uploading it to a service. PhotoKamo does the editing in the browser: no account, no backend, and no image leaves your device.",
+    built: [
+      "Kamo, my own film engine: 20 calibrated colour stocks, lab and cinema pairings, push and pull, plus black and white, instant and creative looks",
+      "Manual adjustments for light, colour and character, with crop, straighten, rotate and ten aspect ratios",
+      "Print frames drawn into the exported image, and collages, contact sheets and scrapbook layouts",
+      "Several photos at once with per-photo undo, hold to compare, saved looks, and export to JPEG, PNG or WebP"
+    ],
+    stack: ["JavaScript", "ES modules", "Web Workers", "No dependencies", "GitHub Pages"]
   }
 };
 
