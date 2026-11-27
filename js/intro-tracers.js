@@ -3,6 +3,7 @@
 // (overshoots, bounces, springs, exponential snaps), so no two paths bend alike. The
 // tracers then dive onto the two rules the name rises from, sweep along them, and zip away.
 
+import { introColor } from "./intro-palette.js?v=51";
 export const TRACERS_REVEAL_AT = 3750; // ms: when the rules are laid down well enough for the name to rise
 
 const TAU = Math.PI * 2;
@@ -46,9 +47,9 @@ const ease = {
 const wanderEasings = Object.values(ease);
 
 const palette = [
-  { color: "#087f6a", alpha: .95 },
-  { color: "#167da3", alpha: .8 },
-  { color: "#7456c9", alpha: .65 }
+  { color: introColor(0), alpha: .95 },
+  { color: introColor(1), alpha: .8 },
+  { color: introColor(2), alpha: .65 }
 ];
 
 // A node is where a hop ends: `at` is its arrival time, `ex`/`ey` ease the hop into it.

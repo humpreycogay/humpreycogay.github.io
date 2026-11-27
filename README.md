@@ -1,37 +1,79 @@
-# MangHumps — Humprey Cogay's Desktop Portfolio
+# HumpsOS: Humprey Cogay's desktop portfolio
 
-A dependency-free desktop-style portfolio built with semantic HTML, CSS, and vanilla JavaScript.
+A portfolio built as a small operating system you can play with. Plain HTML, CSS and
+JavaScript: no dependencies, no build step, no third-party assets.
 
-## Features
+## What is in it
 
-- Draggable, minimizable, maximizable application windows
-- Automatic intro with randomly selected line preludes (a Lissajous particle mesh, eased tracer lines, or orbiting circles) that settle into the desktop heading
-- Project introductions for AI Engineering, Precis, Speculo, Scapesaur, Numero, and Text Classification
-- Centered Windows 11-inspired Start menu with pinned projects
-- Desktop `whoami.txt` and interactive command-line applications
-- Working keyboard-enabled calculator (without `eval`)
-- Navigable monthly calendar
-- Live Open-Meteo weather with city search, geolocation, and unit switching
-- Dedicated gallery for interactive HTML, CSS, and JavaScript animation studies
-- Light and dark themes with an animated circular-reveal switch (follows the system setting until a visitor picks one)
-- Responsive mobile layout, keyboard focus styles, and reduced-motion support
+- **Windows** that grow from the icon you clicked, shrink back to the dock, snap to the
+  screen edges, glide when thrown, resize from any edge, and remember where you left them.
+- **Launcher and search**: press `/` or `Ctrl/Cmd+K`, or use the dock. Finds projects,
+  apps, links and commands.
+- **Project case studies** for AI Engineering, Text Classification, Precis, Speculo,
+  Scapesaur (playable in its window) and Numero.
+- **Quick look**: the 30-second version, also at `?view=plain`, printable.
+- **Bug hunt**: one small insect at a time wanders the desktop and runs from the cursor.
+  Catch all 12 for the Specimen Box. Some only appear after an action.
+- **Terminal** with commands for opening apps, theme, wallpaper, weather and bugs. Tab
+  completes; arrow keys recall history.
+- **Live wallpapers** (waving mesh, orbits, Lissajous, or a still grid) and a screensaver
+  after two idle minutes.
+- **Photos**, **Animations** gallery in a window, sticky notes, a right-click desktop
+  menu, Settings, Contact, Calculator, Calendar and live Weather.
+- **Light and dark themes** from one "beetle shell" palette, following the system setting
+  until the visitor chooses.
+- **Phone layout**: a home screen with apps that open as sheets and swipe down to close.
+- Keyboard access throughout, reduced-motion support, and optional sounds (off by default).
 
-The introduction starts automatically, uses only local HTML and CSS animation, and can be dismissed with **Skip intro** or Escape. No audio or third-party assets are loaded.
+## Keyboard
+
+| Keys | Action |
+|------|--------|
+| `/` or `Ctrl/Cmd+K` | Open search |
+| `Esc` | Close the focused window, menu or launcher |
+| `Alt+Arrow` | Move the focused window |
+| `Alt+Shift+Arrow` | Resize the focused window |
+| ``Alt+` `` | Switch between open windows |
+| `Tab`, then `Enter` on the bug | Catch it without a mouse |
 
 ## Run locally
-
-From `/Users/humprey/root/Dev/HumpreyCogay`:
 
 ```bash
 python3 -m http.server 4173
 ```
 
-Open <http://localhost:4173>. A local server is required because the JavaScript uses ES modules. Weather geolocation works on localhost and on HTTPS deployments.
+Open <http://localhost:4173>. A local server is needed because the scripts are ES modules.
+Each load plays one of three intros at random; add `?intro=lissajous`, `tracers` or
+`orbits` to pick one.
 
 ## Deploy
 
-The repository has no build step. Deploy the directory as-is to GitHub Pages, Vercel, Netlify, Cloudflare Pages, or any static web server.
+Deploy the directory as it is to GitHub Pages, Vercel, Netlify, Cloudflare Pages or any
+static host. Before each deploy, bump the cache-busting number shared by every file:
 
-## Weather data
+```bash
+node tools/stamp-version.mjs
+```
 
-The weather app and desktop widget use the free Open-Meteo forecast and geocoding APIs. They do not require or expose an API key. The widget requests browser location permission on its first visit so it can show local weather automatically; visitors can deny the request and search for a city in the Weather app instead. The last successful place and preferred temperature unit are saved in browser `localStorage`.
+## Where things live
+
+| Path | Contents |
+|------|----------|
+| `css/tokens.css` | Fonts and every colour, for both themes |
+| `css/intro.css`, `desktop.css`, `windows.css`, `apps.css` | Startup, desktop surface, window chrome, app content |
+| `js/registry.js` | The one list of apps, projects and links, with their icons |
+| `js/projects.js` | Case-study text for each project |
+| `js/bugs.js` | The insects, their notes, and the Specimen Box |
+| `js/window-manager.js` | Window behaviour |
+| `js/app.js` | Wires everything together |
+| `fonts/` | Self-hosted fonts and their licences |
+| `images/photos/` | Photographs used by Photos and the Specimen Box |
+
+To add a project: add an entry to `js/registry.js` and `js/projects.js`, and a screenshot
+to `images/projects/`.
+
+## Data and privacy
+
+Weather comes from the free Open-Meteo APIs and needs no key. Location is only requested
+when a visitor presses "Use my location" in the Weather app. Theme, window positions,
+notes, caught bugs and weather preferences are stored in the visitor's own browser.

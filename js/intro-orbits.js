@@ -3,6 +3,7 @@
 // curve. The orbits spin up in sudden eased kicks, then the circles shrink into beads,
 // drop onto the two rules the name rises from, bounce to rest, and get threaded together.
 
+import { introColor } from "./intro-palette.js?v=51";
 export const ORBITS_REVEAL_AT = 3800; // ms: when the beaded rules are in place for the name to rise
 
 const TAU = Math.PI * 2;
@@ -44,8 +45,8 @@ const ease = {
 const gatherEasings = [ease.inOutSine, ease.outQuart, ease.inOutCubic, ease.inOutCirc, ease.inOutExpo, ease.outBack, ease.inOutBack, ease.outElastic];
 const kickEasings = [ease.inOutBack, ease.inOutExpo, ease.outElastic, ease.outBack];
 
-const colors = ["#087f6a", "#167da3", "#7456c9"];
-const ruleColors = ["#087f6a", "#167da3"];
+const colors = [introColor(0), introColor(1), introColor(2)];
+const ruleColors = [introColor(0), introColor(1)];
 
 function planCircles(o) {
   const count = Math.max(2, Math.round(o.circles));

@@ -3,6 +3,7 @@
 // two rules the name rises from. Every dot becomes a vertex in the line mesh.
 
 
+import { introColor } from "./intro-palette.js?v=51";
 const TAU = Math.PI * 2;
 const DOTS_BEGIN_AT = .25;
 const DOTS_LOADED_AT = 1.15;
@@ -30,12 +31,12 @@ const ease = {
 
 // a:b is each figure's frequency ratio; alternate strands land on alternate name lines.
 const strands = [
-  { a: 1, b: 2, color: "#087f6a", alpha: .95 },
-  { a: 3, b: 2, color: "#167da3", alpha: .8 },
-  { a: 3, b: 4, color: "#7456c9", alpha: .6 },
-  { a: 5, b: 4, color: "#087f6a", alpha: .5 },
-  { a: 2, b: 3, color: "#167da3", alpha: .45 },
-  { a: 5, b: 6, color: "#7456c9", alpha: .4 }
+  { a: 1, b: 2, color: introColor(0), alpha: .95 },
+  { a: 3, b: 2, color: introColor(1), alpha: .8 },
+  { a: 3, b: 4, color: introColor(2), alpha: .6 },
+  { a: 5, b: 4, color: introColor(0), alpha: .5 },
+  { a: 2, b: 3, color: introColor(1), alpha: .45 },
+  { a: 5, b: 6, color: introColor(2), alpha: .4 }
 ];
 
 /** Plays the prelude on `canvas`, landing on the bottom edges of `nameLines`. Returns a stop function. */

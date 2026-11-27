@@ -7,7 +7,7 @@
   const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const metaThemeColor = document.querySelector('meta[name="theme-color"]');
-  const THEME_COLORS = { light: "#ffffff", dark: "#141414" };
+  const THEME_COLORS = { light: "#f1f5f0", dark: "#0e1a1c" };
 
   const readStored = () => { try { return localStorage.getItem(STORAGE_KEY); } catch { return null; } };
   const store = (value) => { try { localStorage.setItem(STORAGE_KEY, value); } catch { /* private mode */ } };
@@ -23,6 +23,7 @@
       button.setAttribute("aria-pressed", String(theme === "dark"));
       button.title = `Switch to ${next} mode`;
     });
+    document.dispatchEvent(new CustomEvent("themechange", { detail: theme }));
   }
 
   function switchTheme(theme, origin) {
@@ -87,4 +88,22 @@
   systemDark.addEventListener("change", (event) => {
     if (!readStored()) switchTheme(event.matches ? "dark" : "light");
   });
+
+  // Another page or frame on this site changed the theme (for example the gallery inside a window).
+  window.addEventListener("storage", (event) => {
+    if (event.key !== STORAGE_KEY) return;
+    const next = event.newValue === "dark" || event.newValue === "light" ? event.newValue : systemDark.matches ? "dark" : "light";
+    if (next !== current()) apply(next);
+  });
+
+  // For settings screens and the terminal: "light", "dark", or "system" to follow the OS again.
+  window.portfolioTheme = {
+    choice: () => readStored() || "system",
+    set(choice, origin) {
+      if (choice === "system") {
+        try { localStorage.removeItem(STORAGE_KEY); } catch { /* private mode */ }
+        switchTheme(systemDark.matches ? "dark" : "light", origin);
+      } else if (choice === "dark" || choice === "light") { store(choice); switchTheme(choice, origin); }
+    }
+  };
 })();

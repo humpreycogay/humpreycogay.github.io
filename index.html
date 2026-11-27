@@ -2,31 +2,55 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#ffffff">
-    <meta name="description" content="Humprey Cogay’s interactive portfolio: AI engineering, useful tools, thoughtful information, and playful experiments.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#f1f5f0">
+    <meta name="description" content="Humprey Cogay's portfolio, built as a small desktop you can play with: AI engineering projects, useful tools, macro photography, and a few bugs to catch.">
     <link rel="canonical" href="https://humpreycogaygit.github.io/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://humpreycogaygit.github.io/">
-    <meta property="og:title" content="Humprey Cogay — AI Engineer &amp; Builder">
-    <meta property="og:description" content="AI engineering, useful tools, thoughtful information, and playful experiments.">
+    <meta property="og:title" content="Humprey Cogay: data engineering manager and AI builder">
+    <meta property="og:description" content="A portfolio built as a small desktop you can play with: AI engineering projects, useful tools, macro photography, and a few bugs to catch.">
     <meta property="og:image" content="https://humpreycogaygit.github.io/images/social-preview.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Humprey Cogay’s desktop-style portfolio">
+    <meta property="og:image:alt" content="Humprey Cogay's desktop-style portfolio">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Humprey Cogay — AI Engineer &amp; Builder">
-    <meta name="twitter:description" content="AI engineering, useful tools, thoughtful information, and playful experiments.">
+    <meta name="twitter:title" content="Humprey Cogay: data engineering manager and AI builder">
+    <meta name="twitter:description" content="A portfolio built as a small desktop you can play with: AI engineering projects, useful tools, macro photography, and a few bugs to catch.">
     <meta name="twitter:image" content="https://humpreycogaygit.github.io/images/social-preview.png">
-    <title>Humprey Cogay — AI Engineer &amp; Builder</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23f1f5f9'/%3E%3Cpath d='M17 17v30m0-15h21m0-15v30' fill='none' stroke='%23087f6a' stroke-width='7'/%3E%3C/svg%3E">
+    <title>Humprey Cogay: data engineering manager and AI builder</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307755f'/%3E%3Cpath d='M21 17v30M21 32h22M43 17v30' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Humprey Cogay",
+        "alternateName": "MangHumps",
+        "url": "https://humpreycogaygit.github.io/",
+        "jobTitle": "Data Engineering Manager",
+        "description": "Data engineering manager and AI builder. Builds LLM applications, developer tools and creative coding experiments, and photographs insects.",
+        "knowsAbout": ["Data engineering", "AI engineering", "Large language models", "Retrieval-augmented generation", "Text classification", "Creative coding", "Macro photography"],
+        "sameAs": [
+          "https://www.linkedin.com/in/manghumps",
+          "https://www.instagram.com/humpreycogay/",
+          "https://manghumps.substack.com/",
+          "https://weekly-build.vercel.app/"
+        ]
+      }
+    </script>
     <script>(() => { let t; try { t = localStorage.getItem("theme"); } catch {} if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; document.documentElement.dataset.theme = t; document.documentElement.style.colorScheme = t; })();</script>
-    <link rel="stylesheet" href="css/styles.css?v=41">
-    <link rel="stylesheet" href="css/theme.css?v=2">
-    <script src="js/theme.js?v=2" defer></script>
+    <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/tokens.css?v=51">
+    <link rel="stylesheet" href="css/intro.css?v=51">
+    <link rel="stylesheet" href="css/desktop.css?v=51">
+    <link rel="stylesheet" href="css/windows.css?v=51">
+    <link rel="stylesheet" href="css/apps.css?v=51">
+    <link rel="stylesheet" href="css/theme.css?v=51">
+    <script src="js/theme.js?v=51" defer></script>
   </head>
   <body class="intro-active">
-    <noscript>This portfolio needs JavaScript to open projects and desktop apps.</noscript>
+    <noscript>This portfolio needs JavaScript to open projects and apps.</noscript>
 
     <section class="startup" id="startup" role="dialog" aria-modal="true" aria-label="Portfolio loading">
       <div class="startup-backdrop" aria-hidden="true">
@@ -36,15 +60,14 @@
       <canvas class="startup-lines" id="startup-lines" aria-hidden="true"></canvas>
       <header class="startup-bar">
         <div class="startup-brand" aria-hidden="true">
-          <svg viewBox="0 0 64 64"><rect x=".5" y=".5" width="63" height="63" rx="15" /><path pathLength="30" d="M21 17v30" /><path pathLength="30" d="M21 32h22" /><path pathLength="30" d="M43 17v30" /></svg>
-          <span>MangHumps</span>
+          <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="16" /><path pathLength="30" d="M21 17v30" /><path pathLength="30" d="M21 32h22" /><path pathLength="30" d="M43 17v30" /></svg>
+          <span>HumpsOS</span>
         </div>
-        <button class="startup-skip" id="startup-skip" type="button">Skip intro <span aria-hidden="true">↗</span></button>
+        <button class="startup-skip" id="startup-skip" type="button">Skip intro</button>
       </header>
       <div class="startup-stage">
-        <p class="startup-eyebrow" aria-hidden="true">PORTFOLIO / 2026</p>
         <p class="startup-name" id="startup-name"><span class="startup-name-line"><span>Humprey</span></span><span class="startup-name-line"><span>Cogay<b>.</b></span></span></p>
-        <div class="startup-roles" aria-hidden="true"><span>AI engineering</span><span>Useful tools</span><span>Thoughtful information</span><span>Playful Designs</span></div>
+        <div class="startup-roles" aria-hidden="true"><span>Data engineering</span><span>AI engineering</span><span>Useful tools</span><span>And a few bugs to catch</span></div>
       </div>
       <footer class="startup-footer">
         <p class="startup-status" aria-live="polite">Starting up</p>
@@ -53,176 +76,93 @@
       </footer>
     </section>
 
-    <main class="desktop" id="desktop" aria-label="Portfolio desktop" inert>
-      <div class="ambient ambient-one" aria-hidden="true"></div>
-      <div class="ambient ambient-two" aria-hidden="true"></div>
+    <main class="desktop" id="desktop" aria-label="Portfolio desktop" tabindex="-1" inert>
+      <canvas class="wallpaper" id="wallpaper" aria-hidden="true"></canvas>
 
       <header class="desktop-heading">
-        <p class="eyebrow">PORTFOLIO / 2026</p>
-        <h1>Humprey <br>Cogay<span>.</span></h1>
-        <p class="desktop-intro">A collection of things I build, explore, and experiment with across AI, technology, and software.</p>
+        <h1>Humprey <br>Cogay<span class="name-dot">.</span></h1>
+        <p class="desktop-intro">Data engineering manager and AI builder. This desktop holds the things I build, explore and experiment with. Open anything.</p>
       </header>
 
       <section class="desktop-widgets" aria-label="Desktop widgets">
         <button class="desktop-widget calendar-widget" type="button" data-open="calendar" aria-label="Open Calendar">
-          <span class="calendar-widget-header"><span class="calendar-widget-today">TODAY</span></span>
+          <span class="calendar-widget-header">Today</span>
           <span class="calendar-widget-body">
-            <span class="calendar-widget-day" id="widget-calendar-day">Tuesday</span>
-            <strong class="calendar-widget-date" id="widget-calendar-date">17</strong>
+            <span class="calendar-widget-day" id="widget-calendar-day">Today</span>
+            <strong class="calendar-widget-date" id="widget-calendar-date">–</strong>
           </span>
         </button>
-
         <button class="desktop-widget weather-widget" id="weather-widget" type="button" data-open="weather" aria-label="Open Weather">
           <span class="weather-widget-location" id="widget-weather-location">Local weather</span>
           <span class="weather-widget-primary">
-            <strong class="weather-widget-temp" id="widget-weather-temp">Weather</strong>
+            <strong class="weather-widget-temp" id="widget-weather-temp">–</strong>
             <span class="weather-widget-icon" id="widget-weather-icon" aria-hidden="true">🌤️</span>
           </span>
           <span class="weather-widget-bottom">
-            <span class="weather-widget-condition" id="widget-weather-condition">Finding your location…</span>
+            <span class="weather-widget-condition" id="widget-weather-condition">Loading weather…</span>
             <span class="weather-widget-range" id="widget-weather-range">H:--° L:--°</span>
             <span class="weather-widget-updated" id="widget-weather-updated">Updating…</span>
           </span>
         </button>
-
       </section>
 
-      <nav class="desktop-icons" aria-label="Desktop shortcuts">
-        <section class="shortcut-group shortcut-group-projects" aria-labelledby="project-shortcuts-title">
+      <nav class="desktop-icons" aria-label="Projects and links">
+        <section class="shortcut-group" id="group-projects" aria-labelledby="project-shortcuts-title">
           <header class="shortcut-group-heading">
-            <h2 id="project-shortcuts-title">My Projects</h2>
-            <p>Selected work I’ve designed and built.</p>
+            <h2 id="project-shortcuts-title">Projects</h2>
+            <p>Things I've designed and built</p>
           </header>
-          <div class="shortcut-group-grid">
-            <button class="desktop-icon" type="button" data-open="ai-engineering">
-              <span class="icon-tile icon-ai" aria-hidden="true"><span>AI</span></span>
-              <span>AI Engineering</span>
-            </button>
-            <button class="desktop-icon" type="button" data-open="classification">
-              <span class="icon-tile icon-classification" aria-hidden="true">
-                <svg viewBox="0 0 32 32" role="img"><rect x="6" y="8" width="11" height="4" rx="2"/><rect x="6" y="14" width="15" height="4" rx="2" opacity=".75"/><rect x="6" y="20" width="8" height="4" rx="2" opacity=".55"/><path d="M21 21.5l2.5 2.5 4.5-5"/></svg>
-              </span>
-              <span>Text Classification</span>
-            </button>
-            <button class="desktop-icon" type="button" data-open="precis">
-              <span class="icon-tile icon-precis" aria-hidden="true"><span>P</span></span>
-              <span>Precis</span>
-            </button>
-            <button class="desktop-icon" type="button" data-open="speculo">
-              <span class="icon-tile icon-speculo" aria-hidden="true"><span>S</span></span>
-              <span>Speculo</span>
-            </button>
-            <button class="desktop-icon" type="button" data-open="scapesaur">
-              <span class="icon-tile icon-scapesaur" aria-hidden="true"><img src="images/scapesaur-icon.png" alt=""></span>
-              <span>Scapesaur</span>
-            </button>
-            <button class="desktop-icon" type="button" data-open="numero">
-              <span class="icon-tile icon-numero" aria-hidden="true">
-                <svg viewBox="0 0 32 32" role="img"><rect x="8" y="16" width="4" height="9" rx="1.5"/><rect x="14" y="11" width="4" height="14" rx="1.5"/><rect x="20" y="7" width="4" height="18" rx="1.5" opacity=".75"/></svg>
-              </span>
-              <span>Numero</span>
-            </button>
-            <a class="desktop-icon desktop-icon-link" href="animations.html" aria-label="Open Animations and Graphics gallery">
-              <span class="icon-tile icon-animations" aria-hidden="true">
-                <svg viewBox="0 0 32 32" role="img">
-                  <path d="M4 19c4.2-10.7 7.8 10.7 12 0s7.8 10.7 12 0"/>
-                  <circle cx="4" cy="19" r="2"/><circle cx="16" cy="19" r="2"/><circle cx="28" cy="19" r="2"/>
-                </svg>
-              </span>
-              <span>Animations &amp; Graphics</span>
-            </a>
-          </div>
+          <div class="shortcut-group-grid" data-icons="projects"></div>
         </section>
-
-        <section class="shortcut-group" aria-labelledby="web-shortcuts-title">
+        <section class="shortcut-group" id="group-web" aria-labelledby="web-shortcuts-title">
           <header class="shortcut-group-heading">
-            <h2 id="web-shortcuts-title">Across the Web</h2>
+            <h2 id="web-shortcuts-title">Across the web</h2>
           </header>
-          <div class="shortcut-group-grid">
-            <a class="desktop-icon desktop-icon-link" href="https://www.linkedin.com/in/manghumps" target="_blank" rel="noopener noreferrer" aria-label="Open Humprey Cogay's LinkedIn profile">
-              <span class="icon-tile icon-linkedin" aria-hidden="true">
-                <svg viewBox="0 0 24 24" role="img"><path d="M5.34 7.67H1.78V19h3.56V7.67ZM3.56 2A2.06 2.06 0 1 0 3.56 6.12 2.06 2.06 0 0 0 3.56 2ZM22.22 12.5c0-3.42-1.83-5.01-4.27-5.01a4.16 4.16 0 0 0-3.75 2.06V7.67h-3.56V19h3.56v-5.61c0-1.48.28-2.91 2.11-2.91 1.8 0 1.83 1.69 1.83 3.01V19h3.56l.02-6.5Z"/></svg>
-              </span>
-              <span>LinkedIn</span>
-            </a>
-            <a class="desktop-icon desktop-icon-link" href="https://www.instagram.com/humpreycogay/" target="_blank" rel="noopener noreferrer" aria-label="Open Humprey Cogay's Instagram profile">
-              <span class="icon-tile icon-instagram" aria-hidden="true">
-                <svg viewBox="0 0 24 24" role="img"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6Zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
-              </span>
-              <span>Instagram</span>
-            </a>
-            <a class="desktop-icon desktop-icon-link" href="https://weekly-build.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open Humprey Cogay's Mini Project Blog">
-              <span class="icon-tile icon-build-blog" aria-hidden="true">
-                <svg viewBox="0 0 24 24" role="img"><path d="m8.2 6.4-5.6 5.6 5.6 5.6 1.7-1.7L6 12l3.9-3.9-1.7-1.7Zm7.6 0-1.7 1.7L18 12l-3.9 3.9 1.7 1.7 5.6-5.6-5.6-5.6ZM13.9 3l-4 18h-2.5l4-18h2.5Z"/></svg>
-              </span>
-              <span>Mini Project Blog</span>
-            </a>
-            <a class="desktop-icon desktop-icon-link" href="https://manghumps.substack.com/" target="_blank" rel="noopener noreferrer" aria-label="Open MangHumps on Substack">
-              <span class="icon-tile icon-substack" aria-hidden="true">
-                <svg viewBox="0 0 24 24" role="img"><path d="M1.46 0h21.08v2.84H1.46V0Zm0 5.41h21.08v2.83H1.46V5.41Zm0 5.4h21.08v2.84H1.46v-2.84Zm0 5.4h21.08v1.89L12 24 1.46 18.1v-1.89Z"/></svg>
-              </span>
-              <span>Substack</span>
-            </a>
-          </div>
+          <div class="shortcut-group-grid" data-icons="web"></div>
         </section>
-
       </nav>
 
-      <button class="desktop-icon about-shortcut" type="button" data-open="about">
-        <span class="icon-tile icon-text-file" aria-hidden="true"><span>TXT</span></span>
-        <span>whoami.txt</span>
-      </button>
-
-      <section class="window-layer" id="window-layer" aria-label="Open applications"></section>
-
-      <section class="start-menu" id="start-menu" aria-label="Start menu" aria-hidden="true" inert>
-        <header class="start-menu-header">
-          <div>
-            <p>Portfolio / 2026</p>
-            <h2>Pinned</h2>
-          </div>
-          <span>10 pinned</span>
+      <nav class="desktop-loose" aria-labelledby="desk-shortcuts-title">
+        <header class="shortcut-group-heading">
+          <h2 id="desk-shortcuts-title">On this desktop</h2>
         </header>
-        <div class="start-menu-sections">
-          <section class="start-menu-section" aria-labelledby="start-projects-title">
-            <h3 id="start-projects-title">Projects</h3>
-            <div class="start-projects">
-              <button class="start-project" type="button" data-open="ai-engineering"><span class="icon-tile icon-ai" aria-hidden="true">AI</span><span><strong>AI Engineering</strong><small>Hands-on LLM course</small></span></button>
-              <button class="start-project" type="button" data-open="classification"><span class="icon-tile icon-classification" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="6" y="8" width="11" height="4" rx="2"/><rect x="6" y="14" width="15" height="4" rx="2" opacity=".75"/><rect x="6" y="20" width="8" height="4" rx="2" opacity=".55"/><path d="M21 21.5l2.5 2.5 4.5-5"/></svg></span><span><strong>Text Classification</strong><small>Classifier benchmark</small></span></button>
-              <button class="start-project" type="button" data-open="precis"><span class="icon-tile icon-precis" aria-hidden="true">P</span><span><strong>Precis</strong><small>Daily tech brief</small></span></button>
-              <button class="start-project" type="button" data-open="speculo"><span class="icon-tile icon-speculo" aria-hidden="true">S</span><span><strong>Speculo</strong><small>Private text workbench</small></span></button>
-              <button class="start-project" type="button" data-open="scapesaur"><span class="icon-tile icon-scapesaur" aria-hidden="true"><img src="images/scapesaur-icon.png" alt=""></span><span><strong>Scapesaur</strong><small>Dinosaur runner</small></span></button>
-              <button class="start-project" type="button" data-open="numero"><span class="icon-tile icon-numero" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="8" y="16" width="4" height="9" rx="1.5"/><rect x="14" y="11" width="4" height="14" rx="1.5"/><rect x="20" y="7" width="4" height="18" rx="1.5" opacity=".75"/></svg></span><span><strong>Numero</strong><small>Instant analytics</small></span></button>
-              <a class="start-project" href="animations.html"><span class="icon-tile icon-animations" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 19c4.2-10.7 7.8 10.7 12 0s7.8 10.7 12 0"/><circle cx="4" cy="19" r="2"/><circle cx="16" cy="19" r="2"/><circle cx="28" cy="19" r="2"/></svg></span><span><strong>Animations &amp; Graphics</strong><small>Interactive studies</small></span></a>
-            </div>
-          </section>
-          <section class="start-menu-section" aria-labelledby="start-tools-title">
-            <h3 id="start-tools-title">Tools</h3>
-            <div class="start-projects">
-              <button class="start-project" type="button" data-open="calculator"><span class="icon-tile icon-calculator" aria-hidden="true"><span>+−</span></span><span><strong>Calculator</strong><small>Quick calculations</small></span></button>
-              <button class="start-project" type="button" data-open="calendar"><span class="icon-tile icon-calendar" aria-hidden="true"><b id="calendar-icon-month">NOV</b><span id="calendar-icon-day">15</span></span><span><strong>Calendar</strong><small>Browse dates</small></span></button>
-              <button class="start-project" type="button" data-open="weather"><span class="icon-tile icon-weather" aria-hidden="true"><span>☀</span></span><span><strong>Weather</strong><small>Local forecast</small></span></button>
-            </div>
-          </section>
+        <div class="shortcut-group-grid" data-icons="desk"></div>
+      </nav>
+
+      <section class="window-layer" id="window-layer" aria-label="Open windows"></section>
+
+      <section class="launcher" id="launcher" role="dialog" aria-label="Launcher" aria-hidden="true" inert>
+        <div class="launcher-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <input type="search" placeholder="Search projects, apps and commands" aria-label="Search projects, apps and commands" autocomplete="off" spellcheck="false">
+          <kbd>Esc</kbd>
         </div>
-        <footer class="start-menu-footer">
-          <span class="start-avatar" aria-hidden="true">HC</span>
-          <span><strong>Humprey Cogay</strong><small>AI engineer &amp; builder</small></span>
-          <button type="button" data-open="about">About me <span aria-hidden="true">→</span></button>
+        <div class="launcher-results" role="listbox" aria-label="Results"></div>
+        <footer class="launcher-foot">
+          <span class="launcher-avatar" aria-hidden="true">HC</span>
+          <span class="launcher-who"><strong>Humprey Cogay</strong><small>Data engineering manager and AI builder</small></span>
+          <button type="button" data-open="about">About me</button>
+          <button type="button" data-open="settings">Settings</button>
         </footer>
       </section>
 
-      <footer class="taskbar">
-        <div class="taskbar-apps" id="taskbar-apps" aria-label="Open windows"></div>
-        <button class="start-button" id="start-button" type="button" aria-label="Open Humprey’s project menu" aria-controls="start-menu" aria-expanded="false">
+      <footer class="dock" aria-label="Dock">
+        <button class="dock-button dock-launcher" id="launcher-button" type="button" aria-label="Open the launcher" aria-controls="launcher" aria-expanded="false">
           <svg class="humprey-mark" viewBox="0 0 28 28" aria-hidden="true">
-            <rect class="humprey-mark-frame" x="2" y="2" width="24" height="24" rx="7"/>
-            <path class="humprey-mark-monogram" d="M8 8v12M8 14h6M14 8v12M21 9.5a5.5 5.5 0 1 0 0 9"/>
-            <path class="humprey-mark-circuit" d="M8 8 5.5 5.5M14 8l2-2M14 20l2 2M21 9.5l2-2M21 18.5l2 2"/>
-            <g class="humprey-mark-nodes">
-              <circle cx="5.5" cy="5.5" r="1"/><circle cx="16" cy="6" r="1"/><circle cx="16" cy="22" r="1"/><circle cx="23" cy="7.5" r="1"/><circle cx="23" cy="20.5" r="1"/>
-            </g>
+            <rect class="humprey-mark-frame" x="1" y="1" width="26" height="26" rx="8"/>
+            <path class="humprey-mark-monogram" d="M7.5 8.5v11M7.5 14h5.5M13 8.5v11M21 10.2a4.8 4.8 0 1 0 0 7.6"/>
           </svg>
+        </button>
+        <button class="dock-button dock-search" id="search-button" type="button" aria-label="Search" aria-controls="launcher" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <span>Search</span>
+          <kbd>/</kbd>
+        </button>
+        <div class="dock-apps" id="taskbar-apps" aria-label="Open windows"></div>
+        <span class="dock-sep" aria-hidden="true"></span>
+        <button class="dock-button dock-bugs" type="button" data-open="specimens" aria-label="Specimen Box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="14" rx="4.6" ry="6"/><path d="M12 8v12M9.2 8a2.8 2.8 0 015.6 0M7.5 12L4 10.5M16.5 12l3.5-1.5M7.6 16.5L4.5 18M16.4 16.5l3.1 1.5M10.5 5.2L9 3M13.5 5.2L15 3"/></svg>
+          <span id="dock-bug-count">0/12</span>
         </button>
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -231,31 +171,43 @@
             <path class="theme-toggle-rays" d="M12 1.5v2.2M12 20.3v2.2M1.5 12h2.2M20.3 12h2.2M4.6 4.6l1.5 1.5M17.9 17.9l1.5 1.5M4.6 19.4l1.5-1.5M17.9 6.1l1.5-1.5"/>
           </svg>
         </button>
-        <span class="version" aria-label="Version 11162026">v11162026</span>
-        <button class="clock" id="clock" type="button" data-open="calendar" aria-label="Open calendar">
+        <button class="dock-button clock" id="clock" type="button" data-open="calendar" aria-label="Open Calendar">
           <strong id="clock-time">--:--</strong>
           <span id="clock-date">---</span>
         </button>
       </footer>
     </main>
 
+    <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
     <template id="window-template">
       <section class="app-window" role="dialog" aria-modal="false" tabindex="-1">
         <header class="window-titlebar">
           <div class="window-identity">
-            <span class="window-mark" aria-hidden="true"></span>
             <h2 class="window-title"></h2>
           </div>
           <div class="window-controls">
-            <button type="button" data-window-action="minimize" aria-label="Minimize">―</button>
-            <button type="button" data-window-action="maximize" aria-label="Maximize">□</button>
-            <button type="button" data-window-action="close" aria-label="Close">×</button>
+            <button type="button" data-window-action="minimize" aria-label="Minimize"></button>
+            <button type="button" data-window-action="maximize" aria-label="Maximize"></button>
+            <button type="button" data-window-action="close" aria-label="Close"></button>
           </div>
         </header>
         <div class="window-content"></div>
       </section>
     </template>
 
-    <script type="module" src="js/app.js?v=40"></script>
+    <script type="module" src="js/app.js?v=51"></script>
+    <script>
+      // Safety net: if the scripts never start (a failed download, a very old browser), say so instead of hanging.
+      setTimeout(function () {
+        var startup = document.getElementById("startup");
+        if (!startup || startup.classList.contains("is-running")) return;
+        startup.classList.add("is-revealed");
+        startup.querySelector(".startup-status").textContent = "The desktop did not finish loading. Reload the page to try again.";
+        var button = document.getElementById("startup-skip");
+        button.textContent = "Reload";
+        button.onclick = function () { location.reload(); };
+      }, 10000);
+    </script>
   </body>
 </html>

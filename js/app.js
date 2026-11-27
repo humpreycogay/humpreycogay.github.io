@@ -1,201 +1,184 @@
-import { projects, projectMarkup } from "./projects.js?v=8";
-import { calculatorMarkup, initCalculator } from "./calculator.js";
-import { calendarMarkup, initCalendar } from "./calendar.js";
-import { weatherMarkup, initWeather } from "./weather.js?v=3";
-import { aboutMarkup, commandLineMarkup, initCommandLine } from "./desktop-apps.js?v=8";
-import { WindowManager } from "./window-manager.js?v=2";
-import { initDesktopDrag } from "./desktop-drag.js?v=3";
+// HumpsOS entry point: builds the desktop, registers the apps and wires the pieces together.
+import { items, byId, tileHTML } from "./registry.js?v=51";
+import { projects, projectMarkup, initProject } from "./projects.js?v=51";
+import { calculatorMarkup, initCalculator } from "./calculator.js?v=51";
+import { calendarMarkup, initCalendar } from "./calendar.js?v=51";
+import { weatherMarkup, initWeather } from "./weather.js?v=51";
+import { aboutMarkup, quicklookMarkup, initQuicklook, contactMarkup, initContact, photosMarkup, initPhotos, settingsMarkup, initSettings, galleryMarkup, initGallery } from "./apps-content.js?v=51";
+import { terminalMarkup, initTerminal } from "./terminal.js?v=51";
+import { initBugs, specimenBoxMarkup, initSpecimenBox } from "./bugs.js?v=51";
+import { WindowManager } from "./window-manager.js?v=51";
+import { initDesktopDrag } from "./desktop-drag.js?v=51";
+import { renderDesktop, initSelection } from "./desktop.js?v=51";
+import { initLauncher } from "./launcher.js?v=51";
+import { initWallpaper, wallpapers } from "./wallpaper.js?v=51";
+import { initNotes } from "./notes.js?v=51";
+import { initDesktopMenu } from "./context-menu.js?v=51";
+import { initNameFx } from "./name-fx.js?v=51";
+import { runBoot } from "./boot.js?v=51";
+import { toast } from "./toast.js?v=51";
+import { sound } from "./sound.js?v=51";
+import { store } from "./store.js?v=51";
 
-const apps = Object.fromEntries(Object.entries(projects).map(([id, project]) => [id, { title: project.title, shortTitle: project.name, accent: project.accent, render: () => projectMarkup(project) }]));
+const desktop = document.querySelector("#desktop");
+const MOBILE = matchMedia("(max-width: 720px)");
+renderDesktop(desktop);
+
+// `os` is what apps are allowed to ask the desktop to do.
+const os = {
+  toast,
+  sound,
+  open: (id, options) => manager.open(id, options),
+  close: (id) => manager.close(id),
+  themeChoice: () => window.portfolioTheme?.choice() ?? "system",
+  setTheme: (choice, origin) => window.portfolioTheme?.set(choice, origin ?? document.querySelector(".dock [data-theme-toggle]")),
+  tidy() { dragLayout.reset(); notes.reset(); },
+  replayIntro() { location.href = `${location.pathname}?intro=replay`; },
+  showPhoto(key) { manager.open("photos")?.showPhoto?.(key); },
+  showSpecimen(id) { manager.open("specimens")?.querySelector(".window-content").highlightSpecimen?.(id); }
+};
+
+const withOs = (init) => (root, windowElement) => init(root, windowElement, os);
+const apps = Object.fromEntries(Object.entries(projects).map(([id, project]) => [id, { title: project.title, shortTitle: byId[id].title, width: 940, height: 640, render: () => projectMarkup(project), init: project.playable ? initProject : undefined }]));
 Object.assign(apps, {
-  calculator: { title: "Calculator", accent: "#70f0c4", width: 390, render: calculatorMarkup, init: initCalculator },
-  calendar: { title: "Calendar", accent: "#f06b7b", width: 650, render: calendarMarkup, init: initCalendar },
-  weather: { title: "Weather", accent: "#6cccf2", width: 510, render: weatherMarkup, init: initWeather },
-  about: { title: "whoami.txt — Notepad", shortTitle: "whoami.txt", accent: "#2a78d6", width: 680, render: aboutMarkup },
-  "command-line": { title: "Command Prompt", shortTitle: "Command Prompt", accent: "#0c0c0c", width: 760, render: commandLineMarkup, init: initCommandLine }
+  gallery: { title: "Animations and graphics", shortTitle: "Animations", width: 1040, height: 680, render: galleryMarkup, init: initGallery },
+  photos: { title: "Photos", width: 760, height: 620, render: photosMarkup, init: initPhotos },
+  about: { title: "whoami.txt", width: 680, height: 600, render: aboutMarkup },
+  quicklook: { title: "Quick look", width: 720, height: 660, render: quicklookMarkup, init: initQuicklook },
+  terminal: { title: "Terminal", width: 720, height: 470, render: terminalMarkup, init: withOs(initTerminal) },
+  specimens: { title: "Specimen Box", width: 820, height: 640, render: specimenBoxMarkup, init: (root) => initSpecimenBox(root, os) },
+  contact: { title: "Contact", width: 620, height: 470, render: contactMarkup, init: withOs(initContact) },
+  settings: { title: "Settings", width: 560, height: 640, render: settingsMarkup, init: withOs(initSettings) },
+  calculator: { title: "Calculator", width: 360, height: 540, render: calculatorMarkup, init: initCalculator },
+  calendar: { title: "Calendar", width: 620, height: 600, render: calendarMarkup, init: initCalendar },
+  weather: { title: "Weather", width: 480, height: 590, render: weatherMarkup, init: initWeather }
 });
 
-const manager = new WindowManager({ layer: document.querySelector("#window-layer"), taskbar: document.querySelector("#taskbar-apps"), template: document.querySelector("#window-template"), apps });
-document.addEventListener("click", (event) => { const trigger = event.target.closest("[data-open]"); if (trigger) manager.open(trigger.dataset.open); });
-document.addEventListener("terminal-open-about", () => manager.open("about"));
-document.querySelectorAll(".desktop-icon").forEach((icon) => icon.addEventListener("dblclick", (event) => event.preventDefault()));
+const manager = new WindowManager({
+  layer: document.querySelector("#window-layer"),
+  taskbar: document.querySelector("#taskbar-apps"),
+  template: document.querySelector("#window-template"),
+  apps,
+  tileFor: (id) => tileHTML(byId[id])
+});
+document.addEventListener("click", (event) => {
+  const trigger = event.target.closest("[data-open]");
+  if (trigger) manager.open(trigger.dataset.open, { origin: trigger.querySelector(".icon-tile") ?? trigger });
+});
+document.addEventListener("humpsos:window-open", () => sound.play("open"));
+document.addEventListener("humpsos:window-close", () => sound.play("close"));
 
-// Desktop-style dragging: the shortcut groups and whoami.txt can be moved around and remember their spot.
-initDesktopDrag([
-  { el: document.querySelector(".shortcut-group-projects"), key: "projects" },
-  { el: document.querySelector('.shortcut-group[aria-labelledby="web-shortcuts-title"]'), key: "web" },
-  { el: document.querySelector(".about-shortcut"), key: "whoami" }
-].filter(({ el }) => el));
+// Dragging: the two icon groups move as blocks, the loose icons move one by one.
+const dragLayout = initDesktopDrag([
+  { el: document.querySelector("#group-projects"), key: "projects" },
+  { el: document.querySelector("#group-web"), key: "web" },
+  ...[...document.querySelectorAll(".desktop-loose .desktop-icon")].map((el) => ({ el, key: `icon-${el.dataset.item}` }))
+]);
+initSelection(desktop);
+initNameFx(document.querySelector(".desktop-heading h1"));
 
-const startButton = document.querySelector("#start-button");
-const startMenu = document.querySelector("#start-menu");
-function setStartMenu(open) {
-  startMenu.classList.toggle("is-open", open);
-  startMenu.setAttribute("aria-hidden", String(!open));
-  startMenu.inert = !open;
-  startButton.setAttribute("aria-expanded", String(open));
-  if (open) startMenu.querySelector(".start-project")?.focus();
+const wallpaper = initWallpaper(document.querySelector("#wallpaper"), desktop);
+os.wallpaper = wallpaper;
+const notes = initNotes({ desktop });
+const bugs = initBugs({ desktop, toast, sound, openBox: (id) => os.showSpecimen(id) });
+os.bugs = bugs;
+
+// Dock: bug counter and clock.
+const bugCount = document.querySelector("#dock-bug-count");
+const bugButton = document.querySelector(".dock-bugs");
+function showBugCount(bump) {
+  const { count, total } = bugs.summary();
+  bugCount.textContent = `${count}/${total}`;
+  bugButton.setAttribute("aria-label", `Specimen Box: ${count} of ${total} bugs caught`);
+  if (bump) { bugButton.classList.remove("is-bumped"); void bugButton.offsetWidth; bugButton.classList.add("is-bumped"); }
 }
-startButton.addEventListener("click", (event) => { event.stopPropagation(); setStartMenu(!startMenu.classList.contains("is-open")); });
-startMenu.addEventListener("click", (event) => { if (event.target.closest("[data-open]")) setStartMenu(false); });
-document.addEventListener("click", (event) => { if (!event.target.closest("#start-menu") && startMenu.classList.contains("is-open")) setStartMenu(false); });
-document.addEventListener("keydown", (event) => { if (event.key === "Escape" && startMenu.classList.contains("is-open")) { setStartMenu(false); startButton.focus(); } });
+let lastCount = bugs.summary().count;
+document.addEventListener("humpsos:bugs", ({ detail }) => { showBugCount(detail.count > lastCount); lastCount = detail.count; });
+showBugCount(false);
 
 function updateClock() {
-  const now = new Date(); document.querySelector("#clock-time").textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }); document.querySelector("#clock-date").textContent = now.toLocaleDateString([], { month: "short", day: "numeric" });
-  document.querySelector("#calendar-icon-month").textContent = now.toLocaleDateString([], { month: "short" }).toUpperCase(); document.querySelector("#calendar-icon-day").textContent = now.getDate();
+  const now = new Date();
+  document.querySelector("#clock-time").textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  document.querySelector("#clock-date").textContent = now.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" });
 }
-updateClock(); setInterval(updateClock, 1000);
+updateClock();
+setInterval(updateClock, 10000);
 
-const startup = document.querySelector("#startup");
-const desktop = document.querySelector("#desktop");
-const skipIntro = document.querySelector("#startup-skip");
-const introStatus = startup.querySelector(".startup-status");
-const introName = document.querySelector("#startup-name");
-const introCount = document.querySelector("#startup-count");
-const introProgress = document.querySelector("#startup-progress");
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const INTRO_MIN = 5450; // default: long enough for a line prelude and the name sequence to play once
-const INTRO_MAX = 7000; // never wait much longer than this for assets
-// Bump INTRO_VERSION whenever a prelude changes: the query string keeps browsers from pairing a
-// fresh module with a stale cached one. Loaded dynamically so a broken prelude can never block the desktop.
-const INTRO_VERSION = 11;
-const introModule = import(`./intros.js?v=${INTRO_VERSION}`).catch((error) => {
-  console.error("Intro prelude failed to load; continuing without it.", error);
-  return null;
+// Commands shared by the launcher and the desktop's right-click menu.
+const isDark = () => document.documentElement.dataset.theme === "dark";
+const wallpaperName = () => wallpapers.find((item) => item.id === wallpaper.current)?.name ?? "";
+const commands = (at) => [
+  { title: isDark() ? "Switch to light mode" : "Switch to dark mode", hint: "Theme", glyph: "theme", keywords: "theme dark light mode colour color", run: () => os.setTheme(isDark() ? "light" : "dark") },
+  { title: "Change the wallpaper", hint: `Now: ${wallpaperName()}`, glyph: "wallpaper", keywords: "wallpaper background mesh orbits lissajous", run: () => toast(`Wallpaper: ${wallpaper.next().name}`) },
+  { title: "New sticky note", hint: "Saved in this browser only", glyph: "note", keywords: "note sticky write", run: () => notes.add(at?.x, at?.y) },
+  { title: "Tidy the desktop", hint: "Put icons and notes back", glyph: "tidy", keywords: "tidy reset layout icons arrange", run: () => { os.tidy(); toast("Desktop tidied."); } },
+  { title: sound.enabled ? "Turn sounds off" : "Turn sounds on", hint: "Interface sounds", glyph: "sound", keywords: "sound audio mute", run: () => { sound.setEnabled(!sound.enabled); toast(sound.enabled ? "Sounds on." : "Sounds off."); } },
+  { title: "Replay the intro", hint: "Watch the loading sequence again", glyph: "replay", keywords: "intro replay loading animation", run: os.replayIntro }
+];
+
+const launcher = initLauncher({
+  panel: document.querySelector("#launcher"),
+  buttons: [document.querySelector("#launcher-button"), document.querySelector("#search-button")],
+  commands,
+  onOpen: (id, origin) => manager.open(id, { origin: origin?.querySelector(".icon-tile") })
 });
-const statusSteps = [[0, "Starting up"], [.25, "Loading projects"], [.55, "Preparing workspace"], [.85, "Almost there"], [1, "Ready"]];
-let introTimer;
-let introDeadline;
-let introFrame;
-let revealTimer;
-let stopIntroLines = () => {};
-let introStarted = false;
-let pageLoaded = document.readyState === "complete";
-window.addEventListener("load", () => { pageLoaded = true; }, { once: true });
 
-function setIntroProgress(value) {
-  value = Math.min(Math.max(value, 0), 1);
-  const percent = Math.round(value * 100);
-  startup.style.setProperty("--p", value.toFixed(4));
-  if (introCount.textContent !== String(percent)) {
-    introCount.textContent = percent;
-    introProgress.setAttribute("aria-valuenow", percent);
+initDesktopMenu({
+  desktop,
+  entries: (at) => {
+    const [theme, wall, note, tidy] = commands(at);
+    return [
+      { label: note.title, run: note.run },
+      { label: wall.title, detail: wallpaperName(), run: wall.run },
+      { label: tidy.title, run: tidy.run },
+      "-",
+      { label: theme.title, run: theme.run },
+      { label: "Settings", run: () => manager.open("settings") }
+    ];
   }
-  const status = statusSteps.findLast(([at]) => value >= at)[1];
-  if (introStatus.textContent !== status) introStatus.textContent = status;
-}
-
-function revealName() {
-  clearTimeout(revealTimer);
-  startup.classList.add("is-revealed");
-}
-
-function startIntro() {
-  if (introStarted) return;
-  introStarted = true;
-  startup.classList.add("is-running");
-  // Always release the desktop even if an animation frame, asset, or optional module stalls.
-  introDeadline = setTimeout(finishIntro, INTRO_MAX + 1000);
-  if (reducedMotion) {
-    revealName();
-    setIntroProgress(1);
-    introTimer = setTimeout(finishIntro, 800);
-    return;
-  }
-  introModule.then((module) => runIntro(module?.pickIntro()));
-}
-
-function runIntro(intro) {
-  if (startup.classList.contains("is-leaving")) return; // skipped while the prelude was loading
-  try {
-    if (!intro) throw new Error("No intro prelude available");
-    startup.dataset.intro = intro.id;
-    stopIntroLines = intro.play(document.querySelector("#startup-lines"), [...introName.querySelectorAll(".startup-name-line")]);
-    revealTimer = setTimeout(revealName, intro.revealAt);
-  } catch (error) {
-    // Without a prelude the name still shows and the progress bar still completes.
-    if (intro) console.error(`Intro prelude "${intro.id}" failed; continuing without it.`, error);
-    stopIntroLines();
-    revealName();
-  }
-  const minDuration = intro?.duration ?? INTRO_MIN;
-  const maxWait = Math.max(INTRO_MAX, minDuration + 1500);
-  const startedAt = performance.now();
-  let shown = 0;
-  const tick = (now) => {
-    const elapsed = Math.max(0, now - startedAt); // the first frame's timestamp can predate startedAt
-    const paced = 1 - Math.pow(1 - Math.min(elapsed / minDuration, 1), 3);
-    // Hold just short of done until the page's assets have actually loaded.
-    const target = Math.min(paced, pageLoaded || elapsed > maxWait ? 1 : .92);
-    shown += (target - shown) * .14;
-    if (target - shown < .002) shown = target;
-    setIntroProgress(shown);
-    if (shown >= 1) { introTimer = setTimeout(finishIntro, 320); return; }
-    introFrame = requestAnimationFrame(tick);
-  };
-  introFrame = requestAnimationFrame(tick);
-}
-
-// Move the loader's name onto the desktop heading so the two screens share one element.
-function flyNameToHeading() {
-  const heading = document.querySelector(".desktop-heading h1");
-  if (reducedMotion || !heading || !heading.offsetParent || !introName.animate) return null;
-  const from = introName.getBoundingClientRect();
-  let x = 0; let y = 0;
-  for (let node = heading; node && node !== desktop; node = node.offsetParent) { x += node.offsetLeft; y += node.offsetTop; }
-  const scale = parseFloat(getComputedStyle(heading).fontSize) / parseFloat(getComputedStyle(introName).fontSize);
-  return introName.animate(
-    [{ transform: "none" }, { transform: `translate(${x - from.left}px, ${y - from.top}px) scale(${scale})` }],
-    { duration: 850, easing: "cubic-bezier(.65,0,.2,1)", fill: "forwards" }
-  );
-}
-
-function hideStartup() {
-  if (startup.hidden) return;
-  startup.hidden = true;
-  document.body.classList.remove("intro-flying");
-  document.querySelector(".desktop-icon").focus();
-}
-
-function finishIntro() {
-  if (startup.classList.contains("is-leaving")) return;
-  clearTimeout(introTimer);
-  clearTimeout(introDeadline);
-  cancelAnimationFrame(introFrame);
-  stopIntroLines();
-  revealName(); // skipping mid-prelude still needs the name on screen for its flight
-  const flight = flyNameToHeading();
-  if (flight) {
-    startup.classList.add("is-handoff");
-    document.body.classList.add("intro-handoff", "intro-flying");
-    flight.finished.then(hideStartup, hideStartup);
-  }
-  startup.classList.add("is-leaving");
-  document.body.classList.add("desktop-entering");
-  document.body.classList.remove("intro-active");
-  desktop.removeAttribute("inert");
-  setTimeout(hideStartup, reducedMotion ? 50 : 950);
-  setTimeout(() => {
-    document.body.classList.remove("desktop-entering", "intro-handoff");
-    document.body.classList.add("desktop-ready");
-  }, reducedMotion ? 50 : 1450);
-}
-
-if (!reducedMotion) {
-  startup.addEventListener("pointermove", (event) => {
-    startup.style.setProperty("--mx", (event.clientX / innerWidth - .5).toFixed(3));
-    startup.style.setProperty("--my", (event.clientY / innerHeight - .5).toFixed(3));
-  });
-}
-skipIntro.addEventListener("click", finishIntro);
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !startup.hidden) finishIntro();
 });
-startIntro();
-skipIntro.focus();
 
-// Widgets are optional desktop enhancements and must never block the startup controller.
-import("./widgets.js?v=7")
+// Screensaver: after two idle minutes the wallpaper comes forward. Any input wakes the desktop.
+const IDLE_AFTER = 120000;
+let idleTimer = 0;
+let hint = null;
+function wake() {
+  if (desktop.classList.contains("is-idle")) {
+    desktop.classList.remove("is-idle");
+    hint?.remove();
+    wallpaper.setIdle(false);
+    bugs.release("firefly", "idle");
+  }
+  clearTimeout(idleTimer);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  idleTimer = setTimeout(() => {
+    if (document.hidden || document.body.classList.contains("intro-active")) return;
+    launcher.close();
+    desktop.classList.add("is-idle");
+    hint = document.createElement("p");
+    hint.className = "screensaver-hint";
+    hint.textContent = "Move the mouse or press a key to wake the desktop";
+    desktop.append(hint);
+    wallpaper.setIdle(true);
+  }, IDLE_AFTER);
+}
+["pointermove", "pointerdown", "keydown", "wheel", "touchstart"].forEach((type) => window.addEventListener(type, wake, { passive: true }));
+
+// A weevil lives in the terminal: opening it lets one out.
+document.addEventListener("humpsos:window-open", ({ detail }) => { if (detail.id === "terminal") setTimeout(() => bugs.release("weevil", "terminal"), 2500); });
+
+runBoot({
+  onReady({ returning }) {
+    bugs.start();
+    wake();
+    const params = new URLSearchParams(location.search);
+    if (params.get("view") === "plain") { manager.open("quicklook"); return; }
+    // Returning visitors on a desktop get their windows back where they left them.
+    if (returning && !MOBILE.matches) store.get("session", []).filter((id) => apps[id]).slice(-4).forEach((id) => manager.open(id, { restoring: true }));
+  }
+});
+
+// Widgets are optional desktop enhancements and must never block startup.
+import("./widgets.js?v=51")
   .then(({ initDesktopWidgets }) => initDesktopWidgets())
   .catch((error) => console.error("Desktop widgets failed to initialize.", error));

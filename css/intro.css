@@ -1,0 +1,439 @@
+/* Startup sequence: a line prelude (js/intros.js) draws on the canvas, the name rises,
+   then the name flies to the desktop heading while the desktop assembles. */
+
+.startup {
+  --p: 0;
+  --mx: 0;
+  --my: 0;
+  position: fixed;
+  z-index: 5000;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(18px, 3vw, 36px) clamp(20px, 5vw, 80px) clamp(22px, 4vw, 44px);
+  overflow: hidden;
+  color: var(--ink);
+  isolation: isolate;
+}
+.startup.is-leaving {
+  pointer-events: none;
+}
+.startup-backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--surface) 0%, var(--bg) 55%, var(--bg-deep) 100%);
+  transition: opacity .7s .12s ease;
+}
+.startup-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 5%, transparent 78%);
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 5%, transparent 78%);
+}
+.startup-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  translate: calc(var(--mx) * var(--depth, 30px)) calc(var(--my) * var(--depth, 30px));
+  transition: translate .9s cubic-bezier(.2, .7, .2, 1);
+  will-change: transform;
+}
+.startup-orb-one {
+  --depth: 46px;
+  top: -14vmax;
+  right: -8vmax;
+  width: 46vmax;
+  height: 46vmax;
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  animation: startup-drift-one 9s ease-in-out infinite alternate;
+}
+.startup-orb-two {
+  --depth: -34px;
+  bottom: -18vmax;
+  left: -10vmax;
+  width: 50vmax;
+  height: 50vmax;
+  background: color-mix(in srgb, var(--violet) 16%, transparent);
+  animation: startup-drift-two 11s ease-in-out infinite alternate;
+}
+.startup-orb-three {
+  --depth: 22px;
+  top: 32%;
+  left: 42%;
+  width: 26vmax;
+  height: 26vmax;
+  background: color-mix(in srgb, var(--signal) 14%, transparent);
+  animation: startup-drift-three 7s ease-in-out infinite alternate;
+}
+
+.startup-lines {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+.startup.is-leaving .startup-lines {
+  opacity: 0;
+}
+.startup:not(.is-revealed) .startup-stage {
+  visibility: hidden;
+}
+
+.startup-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.startup-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 .9rem var(--font-display);
+}
+.startup-brand svg {
+  width: 30px;
+  height: 30px;
+}
+.startup-brand rect {
+  fill: var(--accent);
+}
+.startup-brand path {
+  fill: none;
+  stroke: var(--on-accent);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 30;
+  stroke-dashoffset: 0;
+}
+.startup-skip {
+  padding: 9px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--muted);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  font-size: .82rem;
+  font-weight: 600;
+  transition: color .2s, border-color .2s, background .2s;
+}
+.startup-skip:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.startup-stage {
+  place-self: center;
+  display: grid;
+  justify-items: start;
+}
+.startup-name,
+.desktop-heading h1 {
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-stretch: 100%;
+  line-height: .86;
+  letter-spacing: -.045em;
+}
+.startup-name {
+  display: flow-root;
+  width: fit-content;
+  margin: 0;
+  font-size: min(clamp(3.2rem, 9vw, 7.5rem), 24vh);
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.startup-name-line {
+  display: block;
+  clip-path: inset(-.12em -.2em -.24em -.05em);
+}
+.startup-name-line > span {
+  display: block;
+}
+.startup-name b {
+  display: inline-block;
+  color: var(--accent);
+  font-weight: inherit;
+  transform-origin: 50% 80%;
+}
+.startup-roles {
+  position: relative;
+  width: 100%;
+  height: 1.5em;
+  margin-top: clamp(20px, 3vh, 30px);
+  overflow: hidden;
+  color: var(--muted);
+  font-size: clamp(.95rem, 1.3vw, 1.15rem);
+  line-height: 1.5;
+}
+.startup-roles span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+}
+
+.startup-footer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 14px 20px;
+}
+.startup-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 .5em;
+  color: var(--muted);
+  font-size: .85rem;
+}
+.startup-status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: startup-pulse 1.1s ease-in-out infinite;
+}
+.startup-count {
+  margin: 0;
+  font: 300 clamp(2.6rem, 6vw, 4.6rem)/.8 var(--font-display);
+  letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums;
+}
+.startup-count small {
+  margin-left: .12em;
+  color: var(--accent);
+  font-size: .34em;
+  font-weight: 600;
+  letter-spacing: 0;
+  vertical-align: top;
+}
+.startup-progress {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.startup-progress span {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--violet));
+  transform: scaleX(var(--p));
+  transform-origin: left;
+}
+.startup-progress::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(var(--p) * 100%);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 0 4px var(--signal-soft);
+  transform: translate(-50%, -50%);
+}
+
+/* Entrance */
+.startup.is-running .startup-brand {
+  animation: startup-fade-down .7s .05s var(--ease-out) both;
+}
+.startup.is-running .startup-brand path {
+  animation: startup-draw .9s .25s ease-out both;
+}
+.startup.is-running .startup-skip {
+  animation: startup-fade-down .7s .15s var(--ease-out) both;
+}
+/* The stage waits for the line prelude to lay down its rules. */
+.startup.is-revealed .startup-name-line > span {
+  animation: startup-line-up 1s .05s var(--ease-out) both;
+}
+.startup.is-revealed .startup-name-line:nth-child(2) > span {
+  animation-delay: .17s;
+}
+.startup.is-revealed .startup-name b {
+  animation: startup-dot .6s .92s var(--ease-spring) both;
+}
+.startup.is-revealed .startup-roles span {
+  animation: startup-role .8s var(--ease-out) both;
+}
+.startup.is-revealed .startup-roles span:nth-child(1) {
+  animation-delay: .42s;
+}
+.startup.is-revealed .startup-roles span:nth-child(2) {
+  animation-delay: .97s;
+}
+.startup.is-revealed .startup-roles span:nth-child(3) {
+  animation-delay: 1.52s;
+}
+.startup.is-revealed .startup-roles span:nth-child(4) {
+  animation: startup-role-in .6s 2.07s var(--ease-out) both;
+}
+.startup.is-running .startup-footer {
+  animation: startup-rise .8s .45s var(--ease-out) both;
+}
+
+/* Returning visitors get a short version: the name is simply there, then the desktop. */
+.startup.is-quick .startup-name-line > span,
+.startup.is-quick .startup-name b {
+  animation-duration: .35s;
+  animation-delay: 0s;
+}
+.startup.is-quick .startup-roles,
+.startup.is-quick .startup-footer {
+  visibility: hidden;
+}
+
+/* Exit: chrome fades, the name travels to the desktop heading */
+.startup.is-leaving .startup-backdrop {
+  opacity: 0;
+}
+.startup.is-leaving .startup-bar,
+.startup.is-leaving .startup-roles,
+.startup.is-leaving .startup-footer {
+  animation: startup-out .32s ease both;
+}
+.startup.is-leaving .startup-brand,
+.startup.is-leaving .startup-skip,
+.startup.is-leaving .startup-name-line > span,
+.startup.is-leaving .startup-name b {
+  animation: none;
+}
+.startup.is-leaving:not(.is-handoff) .startup-name {
+  animation: startup-out .32s ease both;
+}
+body.intro-flying .desktop-heading h1 {
+  visibility: hidden;
+}
+body.intro-handoff.desktop-entering .desktop-heading {
+  animation: none;
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+body.intro-handoff.desktop-entering .desktop-heading .desktop-intro {
+  animation: startup-rise .7s .5s var(--ease-out) both;
+}
+
+/* Desktop assembly follows the geometry of the departing intro. */
+.desktop {
+  transition: transform .8s cubic-bezier(.2, .8, .2, 1), filter .8s ease;
+}
+.intro-active .desktop {
+  transform: scale(1.025);
+  filter: blur(7px);
+}
+.intro-active .desktop-heading,
+.intro-active .desktop-icon,
+.intro-active .desktop-widgets,
+.intro-active .sticky-note,
+.intro-active .dock {
+  opacity: 0;
+}
+.intro-active .desktop-heading {
+  transform: translate(45px, 28px);
+  filter: blur(8px);
+}
+.intro-active .desktop-icon {
+  transform: translate(42vw, 35vh) scale(.2) rotate(18deg);
+  filter: blur(5px);
+}
+.intro-active .dock {
+  translate: 0 140%;
+}
+body.desktop-entering .desktop-heading {
+  animation: desktop-heading-in .9s .3s cubic-bezier(.15, .8, .2, 1) both;
+}
+body.desktop-entering .desktop-widgets,
+body.desktop-entering .sticky-note {
+  animation: desktop-heading-in .8s .5s cubic-bezier(.15, .8, .2, 1) both;
+}
+body.desktop-entering .desktop-icon {
+  animation: desktop-icon-in .72s cubic-bezier(.17, .84, .3, 1.18) both;
+  animation-delay: calc(.06s + var(--i, 0) * .05s);
+}
+body.desktop-entering .dock {
+  animation: desktop-dock-in .7s .18s cubic-bezier(.15, .8, .2, 1) both;
+}
+
+@keyframes startup-drift-one {
+  to { transform: translate(-9vmax, 7vmax) scale(1.15); }
+}
+@keyframes startup-drift-two {
+  to { transform: translate(11vmax, -6vmax) scale(.9); }
+}
+@keyframes startup-drift-three {
+  to { transform: translate(-7vmax, -5vmax) scale(1.3); }
+}
+@keyframes startup-fade-down {
+  from { opacity: 0; transform: translateY(-10px); }
+}
+@keyframes startup-rise {
+  from { opacity: 0; transform: translateY(14px); }
+}
+@keyframes startup-draw {
+  from { stroke-dashoffset: 30; }
+}
+@keyframes startup-line-up {
+  from { transform: translateY(170%); }
+}
+@keyframes startup-dot {
+  from { opacity: 0; transform: scale(0); }
+}
+@keyframes startup-role {
+  0% { opacity: 0; transform: translateY(100%); }
+  30%, 70% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-100%); }
+}
+@keyframes startup-role-in {
+  from { opacity: 0; transform: translateY(100%); }
+}
+@keyframes startup-pulse {
+  50% { opacity: .25; transform: scale(.7); }
+}
+@keyframes startup-out {
+  from { opacity: 1; }
+  to { opacity: 0; transform: translateY(8px); }
+}
+@keyframes desktop-heading-in {
+  from { opacity: 0; transform: translate(45px, 28px); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes desktop-icon-in {
+  0% { opacity: 0; transform: translate(42vw, 35vh) scale(.2) rotate(18deg); filter: blur(5px); }
+  72% { opacity: 1; transform: translate(-3px, -3px) scale(1.05) rotate(-1deg); filter: none; }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+@keyframes desktop-dock-in {
+  from { opacity: 0; translate: 0 140%; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (max-width: 720px) {
+  .startup-brand span {
+    display: none;
+  }
+  .startup-roles {
+    font-size: .9rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .startup-orb {
+    animation: none;
+  }
+}

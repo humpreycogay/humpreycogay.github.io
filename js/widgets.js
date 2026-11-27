@@ -1,4 +1,4 @@
-import { resolveLocationPlace, weatherConditions } from "./weather.js?v=3";
+import { resolveLocationPlace, weatherConditions } from "./weather.js?v=51";
 
 const defaultWeatherPlace = { name: "Manila", latitude: 14.5995, longitude: 120.9842 };
 

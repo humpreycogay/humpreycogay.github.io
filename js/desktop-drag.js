@@ -1,7 +1,7 @@
-// Desktop-style dragging for the shortcut groups and the whoami.txt icon.
+// Desktop-style dragging for the shortcut groups and the loose desktop icons.
 // Items keep their natural layout position and are offset with the CSS `translate`
 // property, so they don't fight the intro animations that use `transform`.
-const STORAGE_KEY = "desktop-layout-v2";
+const STORAGE_KEY = "desktop-layout-v3";
 const DRAG_THRESHOLD = 5;
 const MOBILE_QUERY = matchMedia("(max-width: 720px)");
 
@@ -12,7 +12,7 @@ export function initDesktopDrag(items) {
   const layout = load();
   let topZ = 1;
 
-  const taskbarHeight = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--taskbar-height")) || 50;
+  const taskbarHeight = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--dock-space")) || 74;
   const offsetOf = (el) => ({ x: Number(el.dataset.dx) || 0, y: Number(el.dataset.dy) || 0 });
   const apply = (el, x, y) => { el.dataset.dx = x; el.dataset.dy = y; el.style.translate = x || y ? `${x}px ${y}px` : ""; };
 

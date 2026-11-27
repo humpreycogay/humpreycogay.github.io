@@ -38,8 +38,8 @@
 
 /* Fallback for browsers without View Transitions: a wave of the new background colour. */
 .theme-wave { position: fixed; z-index: 2147483647; inset: 0; pointer-events: none; clip-path: circle(0 at var(--theme-x, 50%) var(--theme-y, 50%)); animation: theme-wave-grow .55s cubic-bezier(.65,0,.35,1) forwards; }
-.theme-wave-dark { background: radial-gradient(circle at var(--theme-x, 50%) var(--theme-y, 50%), #2a1a0e, #141414 60%); }
-.theme-wave-light { background: radial-gradient(circle at var(--theme-x, 50%) var(--theme-y, 50%), #ffffff, #eef2f6 60%); }
+.theme-wave-dark { background: radial-gradient(circle at var(--theme-x, 50%) var(--theme-y, 50%), #16272a, #0e1a1c 60%); }
+.theme-wave-light { background: radial-gradient(circle at var(--theme-x, 50%) var(--theme-y, 50%), #ffffff, #f1f5f0 60%); }
 .theme-wave.is-fading { clip-path: circle(var(--theme-r, 150vmax) at var(--theme-x, 50%) var(--theme-y, 50%)); animation: theme-wave-fade .4s ease forwards; }
 @keyframes theme-wave-grow { to { clip-path: circle(var(--theme-r, 150vmax) at var(--theme-x, 50%) var(--theme-y, 50%)); } }
 @keyframes theme-wave-fade { to { opacity: 0; } }
