@@ -16,8 +16,9 @@ JavaScript: no dependencies, no build step, no third-party assets.
   Catch all 12 for the Specimen Box. Some only appear after an action.
 - **Terminal** with commands for opening apps, theme, wallpaper, weather and bugs. Tab
   completes; arrow keys recall history.
-- **Live wallpapers** (waving mesh, orbits, Lissajous, or a still grid) and a screensaver
-  after two idle minutes.
+- **Wallpapers**: three quiet live versions of studies from the animation gallery (Orbit
+  ring, which is the default, Mesh ribbon and Neural brain), a still grid for no motion,
+  and a screensaver after two idle minutes.
 - **Photos**, **Animations** gallery in a window, sticky notes, a right-click desktop
   menu, Settings, Contact, Calculator, Calendar and live Weather.
 - **Light and dark themes** from one "beetle shell" palette, following the system setting

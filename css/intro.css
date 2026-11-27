@@ -23,7 +23,7 @@
   z-index: -1;
   inset: 0;
   overflow: hidden;
-  background: linear-gradient(135deg, var(--surface) 0%, var(--bg) 55%, var(--bg-deep) 100%);
+  background: linear-gradient(135deg, var(--intro-bg-1) 0%, var(--intro-bg-2) 100%);
   transition: opacity .7s .12s ease;
 }
 .startup-grid {
@@ -41,8 +41,26 @@
   border-radius: 50%;
   filter: blur(70px);
   translate: calc(var(--mx) * var(--depth, 30px)) calc(var(--my) * var(--depth, 30px));
-  transition: translate .9s cubic-bezier(.2, .7, .2, 1);
+  /* Hidden until the prelude is known, then its colours fade in. */
+  background: var(--orb, transparent);
+  opacity: 0;
+  transition: translate .9s cubic-bezier(.2, .7, .2, 1), opacity 1.1s ease;
   will-change: transform;
+}
+.startup[data-intro] .startup-orb {
+  opacity: var(--orb-strength, .7);
+}
+.startup[data-intro="lissajous"] {
+  --intro-a: var(--intro-lissajous-a);
+  --intro-b: var(--intro-lissajous-b);
+}
+.startup[data-intro="tracers"] {
+  --intro-a: var(--intro-tracers-a);
+  --intro-b: var(--intro-tracers-b);
+}
+.startup[data-intro="orbits"] {
+  --intro-a: var(--intro-orbits-a);
+  --intro-b: var(--intro-orbits-b);
 }
 .startup-orb-one {
   --depth: 46px;
@@ -50,7 +68,8 @@
   right: -8vmax;
   width: 46vmax;
   height: 46vmax;
-  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  --orb: var(--intro-a);
+  --orb-strength: .75;
   animation: startup-drift-one 9s ease-in-out infinite alternate;
 }
 .startup-orb-two {
@@ -59,7 +78,8 @@
   left: -10vmax;
   width: 50vmax;
   height: 50vmax;
-  background: color-mix(in srgb, var(--violet) 16%, transparent);
+  --orb: var(--intro-b);
+  --orb-strength: .7;
   animation: startup-drift-two 11s ease-in-out infinite alternate;
 }
 .startup-orb-three {
@@ -68,7 +88,8 @@
   left: 42%;
   width: 26vmax;
   height: 26vmax;
-  background: color-mix(in srgb, var(--signal) 14%, transparent);
+  --orb: var(--intro-a);
+  --orb-strength: .3;
   animation: startup-drift-three 7s ease-in-out infinite alternate;
 }
 

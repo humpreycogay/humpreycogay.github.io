@@ -109,7 +109,7 @@ const isDark = () => document.documentElement.dataset.theme === "dark";
 const wallpaperName = () => wallpapers.find((item) => item.id === wallpaper.current)?.name ?? "";
 const commands = (at) => [
   { title: isDark() ? "Switch to light mode" : "Switch to dark mode", hint: "Theme", glyph: "theme", keywords: "theme dark light mode colour color", run: () => os.setTheme(isDark() ? "light" : "dark") },
-  { title: "Change the wallpaper", hint: `Now: ${wallpaperName()}`, glyph: "wallpaper", keywords: "wallpaper background mesh orbits lissajous", run: () => toast(`Wallpaper: ${wallpaper.next().name}`) },
+  { title: "Change the wallpaper", hint: `Now: ${wallpaperName()}`, glyph: "wallpaper", keywords: "wallpaper background grid orbit ring ribbon mesh brain neural", run: () => toast(`Wallpaper: ${wallpaper.next().name}`) },
   { title: "New sticky note", hint: "Saved in this browser only", glyph: "note", keywords: "note sticky write", run: () => notes.add(at?.x, at?.y) },
   { title: "Tidy the desktop", hint: "Put icons and notes back", glyph: "tidy", keywords: "tidy reset layout icons arrange", run: () => { os.tidy(); toast("Desktop tidied."); } },
   { title: sound.enabled ? "Turn sounds off" : "Turn sounds on", hint: "Interface sounds", glyph: "sound", keywords: "sound audio mute", run: () => { sound.setEnabled(!sound.enabled); toast(sound.enabled ? "Sounds on." : "Sounds off."); } },

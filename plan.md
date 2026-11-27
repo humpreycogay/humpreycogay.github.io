@@ -196,8 +196,8 @@ Desktop:
 
 Wallpaper:
 
-- [x] Wallpaper picker in a Settings app. Options are your own studies running live on a canvas behind the icons: waving mesh, orbits, Lissajous, plus a still option.
-- [x] Wallpapers react to the pointer, follow the theme, cap at a sensible frame rate, and pause when the tab is hidden or a window is maximised.
+- [x] Wallpaper picker in a Settings app: a still grid, plus three live ones based on your gallery (Orbit ring is the default for new visitors): Orbit ring (Orbit Breach without the attacks), Mesh ribbon (a new, lighter waving mesh) and Neural brain (the wiremesh brain, drawn faint). None reacts to the mouse.
+- [x] Wallpapers follow the theme, cap at 30 frames per second, and pause when the tab is hidden or a window is maximised. They no longer react to the pointer, at your request.
 - [x] Idle for two minutes starts a screensaver using the same studies; any input dismisses it.
 
 ### Phase 3: professional content (M, needs your input)
