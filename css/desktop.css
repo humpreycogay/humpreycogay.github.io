@@ -369,6 +369,30 @@ body {
   pointer-events: none;
 }
 
+/* Orbit ring steering: drag the bare desktop to tilt (up/down) and change speed (left/right) */
+.desktop.is-steering-orbit {
+  cursor: grabbing;
+  user-select: none;
+}
+.orbit-readout {
+  position: fixed;
+  z-index: 5;
+  margin: 0;
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--glass);
+  box-shadow: var(--shadow-sm);
+  font: 500 .72rem var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.desktop:not([data-wallpaper="orbit"]) .orbit-tip {
+  display: none;
+}
+
 /* Dock */
 .dock {
   position: absolute;
@@ -1150,6 +1174,9 @@ body {
   }
   .sticky-note:not(.is-starter) {
     display: none;
+  }
+  .orbit-tip {
+    display: none; /* steering is mouse-only; on phones a drag scrolls the page */
   }
   .sticky-note-bar {
     cursor: default;

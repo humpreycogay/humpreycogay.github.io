@@ -1,7 +1,7 @@
 // The bug hunt. One small insect at a time wanders the desktop and runs from the cursor.
 // Click it (or focus it and press Enter, or type `catch` in the terminal) to pin it in the
 // Specimen Box, where each catch reveals a note. Some bugs only appear after an action.
-import { store } from "./store.js?v=52";
+import { store } from "./store.js?v=53";
 
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)");
 const MOBILE = matchMedia("(max-width: 720px)");

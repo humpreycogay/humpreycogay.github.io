@@ -1,5 +1,5 @@
 // Builds the desktop icons from the registry and handles rubber-band selection.
-import { items, iconHTML } from "./registry.js?v=52";
+import { items, iconHTML } from "./registry.js?v=53";
 
 export function renderDesktop(desktop) {
   let index = 0;
@@ -12,6 +12,7 @@ export function renderDesktop(desktop) {
 }
 
 // Drag on the bare desktop to draw a box; icons it touches are selected. Enter opens them.
+// With the Orbit ring wallpaper a plain drag steers the ring (wallpaper.js), so use Shift+drag.
 export function initSelection(desktop) {
   const icons = () => [...desktop.querySelectorAll(".desktop-icon")].filter((icon) => icon.offsetParent);
   const clear = () => desktop.querySelectorAll(".desktop-icon.is-selected").forEach((icon) => icon.classList.remove("is-selected"));
@@ -19,6 +20,7 @@ export function initSelection(desktop) {
 
   desktop.addEventListener("pointerdown", (event) => {
     if (event.target !== desktop || event.button !== 0 || event.pointerType !== "mouse" || matchMedia("(max-width: 720px)").matches) return;
+    if (desktop.dataset.wallpaper === "orbit" && !event.shiftKey) return;
     clear();
     drag = { id: event.pointerId, x: event.clientX, y: event.clientY, box: null };
   });

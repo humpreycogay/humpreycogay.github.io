@@ -3,7 +3,7 @@
 // (overshoots, bounces, springs, exponential snaps), so no two paths bend alike. The
 // tracers then dive onto the two rules the name rises from, sweep along them, and zip away.
 
-import { introColor } from "./intro-palette.js?v=52";
+import { introColor } from "./intro-palette.js?v=53";
 export const TRACERS_REVEAL_AT = 3750; // ms: when the rules are laid down well enough for the name to rise
 
 const TAU = Math.PI * 2;

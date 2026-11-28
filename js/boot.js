@@ -1,7 +1,7 @@
 // Startup sequence. Every load plays a randomly chosen line prelude, then the name, then the
 // name flies to the desktop heading. `?intro=<id>` picks a specific prelude. Only
 // `?view=plain` (the Quick look link) uses the short version.
-import { store } from "./store.js?v=52";
+import { store } from "./store.js?v=53";
 
 const INTRO_MIN = 5450; // long enough for a prelude and the name sequence to play once
 const INTRO_MAX = 7000; // never wait much longer than this for assets
@@ -22,7 +22,7 @@ export function runBoot({ onReady }) {
   const quick = !params.has("intro") && params.get("view") === "plain";
 
   // Loaded dynamically so a broken prelude can never block the desktop.
-  const introModule = quick ? Promise.resolve(null) : import("./intros.js?v=52").catch((error) => {
+  const introModule = quick ? Promise.resolve(null) : import("./intros.js?v=53").catch((error) => {
     console.error("Intro prelude failed to load; continuing without it.", error);
     return null;
   });

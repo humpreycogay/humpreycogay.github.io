@@ -1,6 +1,6 @@
 // Sticky notes on the desktop. One starter note ships with the site; visitors can add
 // their own, which are saved in their browser only.
-import { store } from "./store.js?v=52";
+import { store } from "./store.js?v=53";
 
 const MOBILE = matchMedia("(max-width: 720px)");
 
@@ -44,6 +44,7 @@ export function initNotes({ desktop }) {
       element.insertAdjacentHTML("beforeend", `<div class="sticky-note-body">
         <p>In a hurry? Quick look has the 30-second version.</p>
         <p>Not in a hurry? Something is crawling around this desktop. Try to catch it.</p>
+        <p class="orbit-tip">Drag the empty desktop to steer the ring: up or down tilts it, left or right changes its speed. Shift+drag selects icons.</p>
         <button type="button" data-open="quicklook">Open Quick look</button></div>`);
     } else {
       const area = document.createElement("textarea");

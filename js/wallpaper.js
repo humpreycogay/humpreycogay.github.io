@@ -4,9 +4,10 @@
 //   orbit  - the particle ring from Orbit Breach, without the attack arcs
 //   ribbon - a new, lighter waving mesh ribbon in the spirit of Waving Mesh
 //   brain  - the Wiremesh Neural Brain, drawn thin and faint
-// They take their colours from the theme, do not react to the mouse, cap their frame
-// rate, and stop when the tab is hidden or a window is maximised.
-import { store } from "./store.js?v=52";
+// They take their colours from the theme, cap their frame rate, and stop when the tab is
+// hidden or a window is maximised. Only the Orbit ring reacts to the mouse: drag the bare
+// desktop up or down to tilt it, left or right to speed it up or slow it down.
+import { store } from "./store.js?v=53";
 
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)");
 const FRAME_MS = 1000 / 30;
@@ -19,6 +20,10 @@ export const wallpapers = [
   { id: "ribbon", name: "Mesh ribbon" },
   { id: "brain", name: "Neural brain" }
 ];
+
+const clamp = (value, min, max, fallback) => (Number.isFinite(value) ? Math.min(max, Math.max(min, value)) : fallback);
+const ORBIT_TILT = [4, 70]; // degrees
+const ORBIT_PACE = [.1, 8]; // speed multiplier
 
 const gauss = () => {
   let u = 0; let v = 0;
@@ -34,10 +39,18 @@ const gauss = () => {
 function createOrbit() {
   const BUCKETS = 8;
   const FOCAL = 3.2;
-  const TILT = (24 * Math.PI) / 180;
+  const saved = store.get("orbitView", {}) ?? {};
+  const view = { tilt: clamp(saved.tilt, ...ORBIT_TILT, 24), pace: clamp(saved.pace, ...ORBIT_PACE, 1) };
   let count = 0; let phi; let radius; let lift; let omega; let size; let px; let py; let ps;
   let buckets = [];
   return {
+    view,
+    // Drag up tilts the ring towards you (more of its face shows); drag right speeds it up.
+    // Speed changes multiplicatively so it feels even at every pace.
+    steer(dx, dy) {
+      view.tilt = clamp(view.tilt - dy * .15, ...ORBIT_TILT, view.tilt);
+      view.pace = clamp(view.pace * Math.exp(dx * .004), ...ORBIT_PACE, view.pace);
+    },
     init({ width, height }) {
       count = Math.round(Math.min(11000, Math.max(3200, (width * height) / 110)));
       phi = new Float32Array(count); radius = new Float32Array(count); lift = new Float32Array(count);
@@ -57,10 +70,11 @@ function createOrbit() {
     draw({ context, width, height, dt, colors, boost }) {
       const cx = width / 2; const cy = height * .63;
       const scale = Math.min(width * .46, height * 1.1);
-      const cosT = Math.cos(TILT); const sinT = Math.sin(TILT);
+      const tilt = (view.tilt * Math.PI) / 180;
+      const cosT = Math.cos(tilt); const sinT = Math.sin(tilt);
       buckets.forEach((bucket) => { bucket.length = 0; });
       for (let i = 0; i < count; i++) {
-        phi[i] += omega[i] * dt * .8;
+        phi[i] += omega[i] * dt * .8 * view.pace;
         const x = radius[i] * Math.cos(phi[i]);
         const z = radius[i] * Math.sin(phi[i]); // +z is the far side
         const sy = lift[i] * cosT + z * sinT;
@@ -364,6 +378,45 @@ export function initWallpaper(canvas, desktop) {
   document.addEventListener("themechange", () => { readColors(); if (REDUCED.matches) restart(); });
   REDUCED.addEventListener("change", restart);
   restart();
+
+  // Steer the Orbit ring by dragging the bare desktop with a mouse or pen. Touch is left
+  // alone so phones keep scrolling. Shift+drag is still the icon selection box (desktop.js).
+  const readout = document.createElement("p");
+  readout.className = "orbit-readout";
+  readout.hidden = true;
+  desktop.append(readout);
+  let steering = null;
+  const canSteer = (event) => current === "orbit" && rendererId === "orbit" && event.target === desktop && event.button === 0
+    && event.pointerType !== "touch" && !event.shiftKey && !matchMedia("(max-width: 720px)").matches;
+  const showReadout = (x, y) => {
+    readout.textContent = `Tilt ${Math.round(renderer.view.tilt)}° · Speed ${renderer.view.pace.toFixed(1)}×`;
+    readout.style.left = `${x + 16}px`;
+    readout.style.top = `${y + 16}px`;
+    readout.hidden = false;
+  };
+  desktop.addEventListener("pointerdown", (event) => {
+    if (!canSteer(event)) return;
+    event.preventDefault(); // no text selection while dragging
+    steering = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    desktop.classList.add("is-steering-orbit");
+    showReadout(event.clientX, event.clientY);
+  });
+  window.addEventListener("pointermove", (event) => {
+    if (!steering || event.pointerId !== steering.id || rendererId !== "orbit") return;
+    renderer.steer(event.clientX - steering.x, event.clientY - steering.y);
+    steering.x = event.clientX; steering.y = event.clientY;
+    showReadout(event.clientX, event.clientY);
+    if (REDUCED.matches) draw(0); // reduced motion shows a still frame, so redraw it by hand
+  });
+  const stopSteering = (event) => {
+    if (!steering || event.pointerId !== steering.id) return;
+    steering = null;
+    readout.hidden = true;
+    desktop.classList.remove("is-steering-orbit");
+    if (rendererId === "orbit") store.set("orbitView", renderer.view);
+  };
+  window.addEventListener("pointerup", stopSteering);
+  window.addEventListener("pointercancel", stopSteering);
 
   return {
     get current() { return current; },
