@@ -209,9 +209,9 @@ body {
   padding: clamp(8px, 1.3dvh, 12px);
   border: 1px solid var(--line);
   border-radius: var(--radius-l);
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background: var(--glass-group);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
   box-shadow: var(--shadow-sm);
 }
 .shortcut-group-heading {
@@ -1165,7 +1165,9 @@ body {
     padding: 10px 8px;
     border: 1px solid var(--line);
     border-radius: var(--radius-l);
-    background: var(--glass);
+    background: var(--glass-group);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
     box-shadow: var(--shadow-sm);
   }
   .desktop-loose .shortcut-group-heading {

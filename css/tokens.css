@@ -43,6 +43,7 @@
   --surface-2: #f5f8f4;
   --surface-3: #e8efe8;
   --glass: rgba(255, 255, 255, .78);
+  --glass-group: rgba(255, 255, 255, .14);
 
   /* Text */
   --ink: #14241f;
@@ -125,6 +126,7 @@
   --surface-2: #1b2f32;
   --surface-3: #24393d;
   --glass: rgba(22, 39, 42, .8);
+  --glass-group: rgba(22, 39, 42, .16);
 
   --ink: #e6efea;
   --muted: #9bb0a9;
