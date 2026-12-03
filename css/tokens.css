@@ -82,16 +82,14 @@
   --term-signal: #ffcf4a;
   --term-violet: #a990ff;
 
-  /* Loading screen: a quiet base, then one colour family per prelude.
-     Lissajous is leaf green, tracers is elytra violet, orbits is pollen by day. */
-  --intro-bg-1: #f7faf5;
-  --intro-bg-2: #e8efe7;
-  --intro-lissajous-a: #a6dcc6;
-  --intro-lissajous-b: #cdeabd;
-  --intro-tracers-a: #cbc1f6;
-  --intro-tracers-b: #b8d4f4;
-  --intro-orbits-a: #f4dd9c;
-  --intro-orbits-b: #b4e1cf;
+  /* Loading screen: a leaf under a macro lens. Pale paper, veins barely above it,
+     tinted by the prelude's colour (lissajous accent, tracers violet, orbits pollen). */
+  --intro-paper: #f5f8f2;
+  --intro-paper-edge: #e9efe6;
+  --intro-vein: rgba(20, 36, 31, .06);
+  --intro-vein-tint: 14%;
+  --intro-grain: .4;
+  --intro-grain-blend: multiply;
 
   /* Wallpaper */
   --grid-line: rgba(20, 36, 31, .055);
@@ -152,15 +150,13 @@
   --note-edge: #d9b93f;
   --note-ink: #2b2206;
 
-  /* Loading screen at night: deep emerald, indigo, and a teal-to-indigo sky for orbits. */
-  --intro-bg-1: #091315;
-  --intro-bg-2: #0d1a1d;
-  --intro-lissajous-a: #0f4b3d;
-  --intro-lissajous-b: #1d4a2b;
-  --intro-tracers-a: #2d2369;
-  --intro-tracers-b: #163b5e;
-  --intro-orbits-a: #11424f;
-  --intro-orbits-b: #1f2c5e;
+  /* Loading screen at night: the same leaf, backlit. */
+  --intro-paper: #0b1517;
+  --intro-paper-edge: #081012;
+  --intro-vein: rgba(230, 239, 234, .045);
+  --intro-vein-tint: 12%;
+  --intro-grain: .3;
+  --intro-grain-blend: screen;
 
   --grid-line: rgba(230, 239, 234, .045);
   --wall-glow: rgba(63, 217, 168, .08);

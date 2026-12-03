@@ -18,79 +18,55 @@
 .startup.is-leaving {
   pointer-events: none;
 }
+/* The backdrop is a leaf seen up close: the vein network the insects on this desktop
+   sit on. It is printed barely above the paper, and once the prelude is chosen the
+   veins take a trace of its colour. The prelude and the name stay the only figures. */
 .startup-backdrop {
   position: absolute;
   z-index: -1;
   inset: 0;
   overflow: hidden;
-  background: linear-gradient(135deg, var(--intro-bg-1) 0%, var(--intro-bg-2) 100%);
+  background: radial-gradient(ellipse 120% 100% at 50% 45%, var(--intro-paper) 50%, var(--intro-paper-edge) 100%);
   transition: opacity .7s .12s ease;
 }
-.startup-grid {
+.startup[data-intro="lissajous"] { --intro-ink: var(--accent); }
+.startup[data-intro="tracers"] { --intro-ink: var(--violet); }
+.startup[data-intro="orbits"] { --intro-ink: var(--signal); }
+
+/* Paper grain: greyscale fractal noise, multiplied by day and screened at night. */
+.startup-backdrop::after {
+  content: "";
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 44px 44px;
-  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 5%, transparent 78%);
-  mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 5%, transparent 78%);
+  opacity: var(--intro-grain);
+  mix-blend-mode: var(--intro-grain-blend);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
 }
-.startup-orb {
+
+/* Veins: images/leaf-venation.svg (made by tools/generate-venation.mjs) used as a mask,
+   so the colour comes from the theme. Two stacked layers let the tint cross-fade in. */
+.startup-veins,
+.startup-veins::after {
   position: absolute;
-  border-radius: 50%;
-  filter: blur(70px);
-  translate: calc(var(--mx) * var(--depth, 30px)) calc(var(--my) * var(--depth, 30px));
-  /* Hidden until the prelude is known, then its colours fade in. */
-  background: var(--orb, transparent);
+  inset: -16px;
+  -webkit-mask: url("../images/leaf-venation.svg") center / cover no-repeat;
+  mask: url("../images/leaf-venation.svg") center / cover no-repeat;
+}
+.startup-veins {
+  background: var(--intro-vein);
+  translate: calc(var(--mx) * -10px) calc(var(--my) * -10px);
+  transition: translate 1.2s cubic-bezier(.2, .7, .2, 1);
+}
+.startup-veins::after {
+  content: "";
+  inset: 0;
+  background: color-mix(in srgb, var(--intro-ink, transparent) var(--intro-vein-tint), transparent);
   opacity: 0;
-  transition: translate .9s cubic-bezier(.2, .7, .2, 1), opacity 1.1s ease;
-  will-change: transform;
+  transition: opacity 1.4s ease;
 }
-.startup[data-intro] .startup-orb {
-  opacity: var(--orb-strength, .7);
-}
-.startup[data-intro="lissajous"] {
-  --intro-a: var(--intro-lissajous-a);
-  --intro-b: var(--intro-lissajous-b);
-}
-.startup[data-intro="tracers"] {
-  --intro-a: var(--intro-tracers-a);
-  --intro-b: var(--intro-tracers-b);
-}
-.startup[data-intro="orbits"] {
-  --intro-a: var(--intro-orbits-a);
-  --intro-b: var(--intro-orbits-b);
-}
-.startup-orb-one {
-  --depth: 46px;
-  top: -14vmax;
-  right: -8vmax;
-  width: 46vmax;
-  height: 46vmax;
-  --orb: var(--intro-a);
-  --orb-strength: .75;
-  animation: startup-drift-one 9s ease-in-out infinite alternate;
-}
-.startup-orb-two {
-  --depth: -34px;
-  bottom: -18vmax;
-  left: -10vmax;
-  width: 50vmax;
-  height: 50vmax;
-  --orb: var(--intro-b);
-  --orb-strength: .7;
-  animation: startup-drift-two 11s ease-in-out infinite alternate;
-}
-.startup-orb-three {
-  --depth: 22px;
-  top: 32%;
-  left: 42%;
-  width: 26vmax;
-  height: 26vmax;
-  --orb: var(--intro-a);
-  --orb-strength: .3;
-  animation: startup-drift-three 7s ease-in-out infinite alternate;
+.startup[data-intro] .startup-veins::after {
+  opacity: 1;
 }
 
 .startup-lines {
@@ -392,15 +368,6 @@ body.desktop-entering .dock {
   animation: desktop-dock-in .7s .18s cubic-bezier(.15, .8, .2, 1) both;
 }
 
-@keyframes startup-drift-one {
-  to { transform: translate(-9vmax, 7vmax) scale(1.15); }
-}
-@keyframes startup-drift-two {
-  to { transform: translate(11vmax, -6vmax) scale(.9); }
-}
-@keyframes startup-drift-three {
-  to { transform: translate(-7vmax, -5vmax) scale(1.3); }
-}
 @keyframes startup-fade-down {
   from { opacity: 0; transform: translateY(-10px); }
 }
@@ -454,7 +421,7 @@ body.desktop-entering .dock {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .startup-orb {
-    animation: none;
+  .startup-veins {
+    translate: none;
   }
 }
