@@ -1167,6 +1167,7 @@
   body.is-printing-quicklook .sticky-note,
   body.is-printing-quicklook .bug,
   body.is-printing-quicklook .wallpaper,
+  body.is-printing-quicklook .desktop::after,
   body.is-printing-quicklook .toasts,
   body.is-printing-quicklook .window-titlebar,
   body.is-printing-quicklook .quicklook-actions,

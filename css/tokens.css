@@ -95,6 +95,7 @@
   --grid-line: rgba(20, 36, 31, .055);
   --wall-glow: rgba(7, 117, 95, .09);
   --wall-glow-2: rgba(91, 63, 209, .07);
+  --wall-vein: rgba(14, 62, 50, .05);
 
   /* Depth */
   --shadow-sm: 0 2px 8px rgba(20, 36, 31, .08);
@@ -161,6 +162,7 @@
   --grid-line: rgba(230, 239, 234, .045);
   --wall-glow: rgba(63, 217, 168, .08);
   --wall-glow-2: rgba(169, 144, 255, .07);
+  --wall-vein: rgba(196, 236, 222, .038);
 
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, .3);
   --shadow-md: 0 10px 28px rgba(0, 0, 0, .38);

@@ -100,7 +100,7 @@ export const projects = {
     screenshot: shot("numero.png?v=53"),
     url: "https://humpreycogay.github.io/numero/",
     action: "Open Numero",
-    facts: [["15", "chart types"], ["1M rows", "imported in about 3 seconds"]],
+    facts: [["15", "chart types"], ["1M rows", "imported in 4 to 5 seconds"]],
     problem: "A first look at a spreadsheet usually means uploading it somewhere or opening a heavy BI tool. Numero builds the dashboard in the browser, so nothing is uploaded.",
     built: [
       "Imports CSV, JSON, Excel and more, or a pasted link, and lists what it assumed about the data",

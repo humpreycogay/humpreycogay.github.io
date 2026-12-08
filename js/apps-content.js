@@ -24,7 +24,7 @@ export function aboutMarkup() {
 }
 
 export function quicklookMarkup() {
-  const featured = [["ai-engineering", "49 lectures"], ["classification", "44 classifiers"], ["numero", "1M rows in 3 s"]];
+  const featured = [["ai-engineering", "49 lectures"], ["classification", "44 classifiers"], ["numero", "1M rows in ~5 s"]];
   const others = ["photokamo", "precis", "speculo", "scapesaur"];
   const row = (id, stat) => `<li><button type="button" data-open="${id}">${tileHTML(byId[id])}<span><strong>${projects[id].name}</strong><small>${projects[id].subtitle}</small></span>${stat ? `<em>${stat}</em>` : ""}</button></li>`;
   return `
