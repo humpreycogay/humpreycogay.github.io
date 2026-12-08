@@ -1,24 +1,24 @@
 // HumpsOS entry point: builds the desktop, registers the apps and wires the pieces together.
-import { items, byId, tileHTML } from "./registry.js?v=53";
-import { projects, projectMarkup, initProject } from "./projects.js?v=53";
-import { calculatorMarkup, initCalculator } from "./calculator.js?v=53";
-import { calendarMarkup, initCalendar } from "./calendar.js?v=53";
-import { weatherMarkup, initWeather } from "./weather.js?v=53";
-import { aboutMarkup, quicklookMarkup, initQuicklook, contactMarkup, initContact, photosMarkup, initPhotos, settingsMarkup, initSettings, galleryMarkup, initGallery } from "./apps-content.js?v=53";
-import { terminalMarkup, initTerminal } from "./terminal.js?v=53";
-import { initBugs, specimenBoxMarkup, initSpecimenBox } from "./bugs.js?v=53";
-import { WindowManager } from "./window-manager.js?v=53";
-import { initDesktopDrag } from "./desktop-drag.js?v=53";
-import { renderDesktop, initSelection } from "./desktop.js?v=53";
-import { initLauncher } from "./launcher.js?v=53";
-import { initWallpaper, wallpapers } from "./wallpaper.js?v=53";
-import { initNotes } from "./notes.js?v=53";
-import { initDesktopMenu } from "./context-menu.js?v=53";
-import { initNameFx } from "./name-fx.js?v=53";
-import { runBoot } from "./boot.js?v=53";
-import { toast } from "./toast.js?v=53";
-import { sound } from "./sound.js?v=53";
-import { store } from "./store.js?v=53";
+import { items, byId, tileHTML } from "./registry.js?v=54";
+import { projects, projectMarkup, initProject } from "./projects.js?v=54";
+import { calculatorMarkup, initCalculator } from "./calculator.js?v=54";
+import { calendarMarkup, initCalendar } from "./calendar.js?v=54";
+import { weatherMarkup, initWeather } from "./weather.js?v=54";
+import { aboutMarkup, quicklookMarkup, initQuicklook, contactMarkup, initContact, photosMarkup, initPhotos, settingsMarkup, initSettings, galleryMarkup, initGallery } from "./apps-content.js?v=54";
+import { terminalMarkup, initTerminal } from "./terminal.js?v=54";
+import { initBugs, specimenBoxMarkup, initSpecimenBox } from "./bugs.js?v=54";
+import { WindowManager } from "./window-manager.js?v=54";
+import { initDesktopDrag } from "./desktop-drag.js?v=54";
+import { renderDesktop, initSelection } from "./desktop.js?v=54";
+import { initLauncher } from "./launcher.js?v=54";
+import { initWallpaper, wallpapers } from "./wallpaper.js?v=54";
+import { initNotes } from "./notes.js?v=54";
+import { initDesktopMenu } from "./context-menu.js?v=54";
+import { initNameFx } from "./name-fx.js?v=54";
+import { runBoot } from "./boot.js?v=54";
+import { toast } from "./toast.js?v=54";
+import { sound } from "./sound.js?v=54";
+import { store } from "./store.js?v=54";
 
 const desktop = document.querySelector("#desktop");
 const MOBILE = matchMedia("(max-width: 720px)");
@@ -179,6 +179,6 @@ runBoot({
 });
 
 // Widgets are optional desktop enhancements and must never block startup.
-import("./widgets.js?v=53")
+import("./widgets.js?v=54")
   .then(({ initDesktopWidgets }) => initDesktopWidgets())
   .catch((error) => console.error("Desktop widgets failed to initialize.", error));

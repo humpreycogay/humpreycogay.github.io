@@ -1,7 +1,7 @@
 // The smaller apps: whoami.txt, Quick look, Contact, Photos, Settings and the embedded gallery.
-import { byId, tileHTML } from "./registry.js?v=53";
-import { projects } from "./projects.js?v=53";
-import { wallpapers } from "./wallpaper.js?v=53";
+import { byId, tileHTML } from "./registry.js?v=54";
+import { projects } from "./projects.js?v=54";
+import { wallpapers } from "./wallpaper.js?v=54";
 
 export function aboutMarkup() {
   return `

@@ -1,8 +1,8 @@
 // HumpsOS terminal. Commands can open apps, change the theme and wallpaper, check the
 // weather and catch bugs. Tab completes, the arrow keys walk through history.
-import { items, byId } from "./registry.js?v=53";
-import { wallpapers } from "./wallpaper.js?v=53";
-import { weatherConditions } from "./weather.js?v=53";
+import { items, byId } from "./registry.js?v=54";
+import { wallpapers } from "./wallpaper.js?v=54";
+import { weatherConditions } from "./weather.js?v=54";
 
 const PROMPT = "humprey@humpsos ~ %";
 

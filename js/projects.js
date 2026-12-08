@@ -97,7 +97,7 @@ export const projects = {
     accent: "#2a78d6",
     name: "Numero",
     subtitle: "Drop in a CSV, JSON or Excel file and get a dashboard. Your data stays on your device.",
-    screenshot: shot("numero.png?v=53"),
+    screenshot: shot("numero.png?v=54"),
     url: "https://humpreycogay.github.io/numero/",
     action: "Open Numero",
     facts: [["15", "chart types"], ["1M rows", "imported in 4 to 5 seconds"]],

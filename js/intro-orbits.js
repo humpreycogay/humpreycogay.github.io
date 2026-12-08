@@ -3,7 +3,7 @@
 // curve. The orbits spin up in sudden eased kicks, then the circles shrink into beads,
 // drop onto the two rules the name rises from, bounce to rest, and get threaded together.
 
-import { introColor } from "./intro-palette.js?v=53";
+import { introColor } from "./intro-palette.js?v=54";
 export const ORBITS_REVEAL_AT = 3800; // ms: when the beaded rules are in place for the name to rise
 
 const TAU = Math.PI * 2;

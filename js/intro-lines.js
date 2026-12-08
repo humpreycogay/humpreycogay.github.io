@@ -3,7 +3,7 @@
 // two rules the name rises from. Every dot becomes a vertex in the line mesh.
 
 
-import { introColor } from "./intro-palette.js?v=53";
+import { introColor } from "./intro-palette.js?v=54";
 const TAU = Math.PI * 2;
 const DOTS_BEGIN_AT = .25;
 const DOTS_LOADED_AT = 1.15;

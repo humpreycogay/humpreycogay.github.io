@@ -7,7 +7,7 @@
 // They take their colours from the theme, cap their frame rate, and stop when the tab is
 // hidden or a window is maximised. Only the Orbit ring reacts to the mouse: drag the bare
 // desktop up or down to tilt it, left or right to speed it up or slow it down.
-import { store } from "./store.js?v=53";
+import { store } from "./store.js?v=54";
 
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)");
 const FRAME_MS = 1000 / 30;
